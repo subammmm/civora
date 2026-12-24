@@ -34,6 +34,3 @@ public/assets
 # Root HTML files (not part of Next.js app)
 *.html
 
-# Legacy asset files with syntax issues
-assets/accessibility-nexus.js
-assets/knowledge-graph.js
