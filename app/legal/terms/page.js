@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import LegalPageLayout from '../../components/LegalPageLayout';
+import { SITE_HOST } from '../../../lib/site';
 
 export const metadata = {
   title: 'Terms of Service',
@@ -7,11 +9,11 @@ export const metadata = {
 
 export default function TermsOfService() {
   return (
-    <LegalPageLayout title="Terms of Service" lastUpdated="October 12, 2025">
+    <LegalPageLayout title="Terms of Service" lastUpdated="December 24, 2026">
       <section style={{ marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>1. Agreement to Terms</h2>
         <p>
-          By accessing and using Civora ("the Service," "we," "our," or "us") at civora.me, you
+          By accessing and using Civora ("the Service," "we," "our," or "us") at {SITE_HOST}, you
           agree to be bound by these Terms of Service and all applicable laws and regulations. If
           you do not agree with any of these terms, you are prohibited from using or accessing this
           site.
@@ -171,18 +173,14 @@ export default function TermsOfService() {
       <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
         <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>13. Contact Us</h2>
         <p>
-          If you have any questions about these Terms of Service, please contact us at:
-        </p>
-        <p style={{ marginTop: '1rem' }}>
-          <strong>Email:</strong> legal@civora.me
-          <br />
-          <strong>Website:</strong> https://civora.me/contact
+          If you have any questions about these Terms of Service, please use our{' '}
+          <Link href="/contact">contact form</Link>.
         </p>
       </section>
 
       <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #eee' }}>
         <p style={{ fontSize: '0.9rem', color: '#666' }}>
-          These terms are effective as of the date stated above. By using civora.me, you
+          These terms are effective as of the date stated above. By using {SITE_HOST}, you
           acknowledge that you have read, understood, and agree to be bound by these Terms of
           Service.
         </p>

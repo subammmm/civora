@@ -77,7 +77,7 @@ If you can't find what you're looking for:
 1. **Search existing documentation** - Use your editor's search functionality
 2. **Check GitHub Issues** - [github.com/subammmm/civora/issues](https://github.com/subammmm/civora/issues)
 3. **Read CONTRIBUTING.md** - Most common questions are answered there
-4. **Contact us** - Visit [civora.me/contact](https://civora.me/contact/)
+4. **Contact us** - Visit [the contact page](https://civoraaa.vercel.app/contact)
 
 ## Contributing to Documentation
 

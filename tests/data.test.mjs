@@ -34,11 +34,11 @@ test('every entry has the fields the pages, feed and calendar read', () => {
   }
 });
 
-test('siteUrl: NEXT_PUBLIC_SITE_URL wins, then the Vercel production host, then civora.me; no trailing slash', () => {
+test('siteUrl: NEXT_PUBLIC_SITE_URL wins, then the Vercel production host, then the live address; no trailing slash', () => {
   assert.equal(siteUrl({ NEXT_PUBLIC_SITE_URL: 'https://example.org/', VERCEL_PROJECT_PRODUCTION_URL: 'x.vercel.app' }), 'https://example.org');
   assert.equal(siteUrl({ VERCEL_PROJECT_PRODUCTION_URL: 'civora.vercel.app' }), 'https://civora.vercel.app');
-  assert.equal(siteUrl({ NEXT_PUBLIC_SITE_URL: '' }), 'https://civora.me');
-  assert.equal(siteUrl({}), 'https://civora.me');
+  assert.equal(siteUrl({ NEXT_PUBLIC_SITE_URL: '' }), 'https://civoraaa.vercel.app');
+  assert.equal(siteUrl({}), 'https://civoraaa.vercel.app');
 });
 
 test('Atom feed: one well-formed entry per verified scholarship, newest verification first, then open deadlines before undated and passed ones', () => {

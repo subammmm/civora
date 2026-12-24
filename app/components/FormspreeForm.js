@@ -37,12 +37,7 @@ export default function FormspreeForm({ formId, successMessage, children, ...pro
       <p role="status" style={{ margin: status === 'idle' ? 0 : '0.75rem 0 0', fontSize: '0.875rem', color: 'inherit' }}>
         {status === 'sending' && 'Sending…'}
         {status === 'sent' && successMessage}
-        {status === 'error' && (
-          <>
-            Sorry, that could not be sent. Please email{' '}
-            <a href="mailto:hello@civora.me" style={{ color: 'inherit', textDecoration: 'underline' }}>hello@civora.me</a> instead.
-          </>
-        )}
+        {status === 'error' && 'Sorry, that could not be sent. Please try again in a few minutes.'}
       </p>
     </>
   );

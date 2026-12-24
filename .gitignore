@@ -98,9 +98,5 @@ api/data/screenshots/
 api/data/pdfs/
 api/data/*.pkl
 
-# Frontend
-frontend/node_modules/
-frontend/build/
-frontend/.env
-frontend/.env.local.env
+.env.local
 .env

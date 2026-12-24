@@ -1,10 +1,17 @@
 import "./globals.css";
 import { scholarships, countryCount } from "./scholarships/scholarships-data";
 import { daysLeft, matchesDeadline } from "../lib/deadlines";
+import { openGraph } from "../lib/open-graph";
 import Link from "next/link";
 
 // Static page with "days left" counters: re-render daily so they don't freeze at build time.
 export const revalidate = 86400;
+
+// On Vercel the layout's './' resolves to "/index" for the home page, so both URLs are set here.
+export const metadata = {
+  openGraph: { ...openGraph, url: "/" },
+  alternates: { canonical: "/", types: { "application/atom+xml": "/feed.xml" } },
+};
 
 export default function Home() {
   // Server-rendered and revalidated daily, so reading the clock here is intended.
