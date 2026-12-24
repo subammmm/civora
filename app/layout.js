@@ -4,7 +4,8 @@ import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import FormspreeForm from './components/FormspreeForm';
 import { scholarships, countryCount } from './scholarships/scholarships-data';
-import { SITE_URL } from '../lib/site';
+import { openGraph } from '../lib/open-graph';
+import { SITE_HOST, SITE_URL } from '../lib/site';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
@@ -34,19 +35,7 @@ export const metadata = {
   robots: { index: true, follow: true },
   icons: { icon: '/assets/favicon.svg' },
   manifest: '/manifest.webmanifest',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: './',
-    siteName: 'Civora',
-    title: 'Civora — Find Your Path to Studying Abroad',
-    description: `Discover verified international scholarships curated for Nepali students. ${scholarships.length} scholarships from ${countryCount}+ countries.`,
-    images: [{
-      url: '/assets/og-image.jpg',
-      width: 1200, height: 630,
-      alt: 'Civora — Scholarships for Nepali Students',
-    }],
-  },
+  openGraph,
   twitter: {
     card: 'summary_large_image',
     site: '@civora',
@@ -125,7 +114,7 @@ export default function RootLayout({ children }) {
         {process.env.NODE_ENV === 'production' && <Script id="google-analytics" strategy="afterInteractive">
           {`
             const GA_MEASUREMENT_ID = 'G-3FRBDLWLW0';
-            if (/^(www\\.)?civora\\.me$/.test(location.hostname)) {
+            if (location.hostname === ${JSON.stringify(SITE_HOST)}) {
               const script = document.createElement('script');
               script.async = true;
               script.src = \`https://www.googletagmanager.com/gtag/js?id=\${GA_MEASUREMENT_ID}\`;

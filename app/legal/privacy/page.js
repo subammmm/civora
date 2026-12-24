@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import LegalPageLayout from '../../components/LegalPageLayout';
+import { SITE_HOST } from '../../../lib/site';
 
 export const metadata = {
   title: 'Privacy Policy',
@@ -7,13 +9,13 @@ export const metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPageLayout title="Privacy Policy" lastUpdated="November 19, 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="December 24, 2026">
       <section style={{ marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>1. Introduction</h2>
         <p>
           Welcome to Civora ("we," "our," or "us"). We are committed to protecting your personal
           information and your right to privacy. This Privacy Policy explains how we collect, use,
-          disclose, and safeguard your information when you visit our website civora.me.
+          disclose, and safeguard your information when you visit our website {SITE_HOST}.
         </p>
       </section>
 
@@ -35,7 +37,7 @@ export default function PrivacyPolicy() {
             to track activity on our website and store certain information.
           </li>
           <li>
-            <strong>Analytics and forms:</strong> On civora.me we use Google Analytics with IP
+            <strong>Analytics and forms:</strong> On {SITE_HOST} we use Google Analytics with IP
             anonymization. Messages and newsletter sign-ups are delivered to us by Formspree.
           </li>
           <li>
@@ -145,19 +147,15 @@ export default function PrivacyPolicy() {
       <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
         <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>11. Contact Us</h2>
         <p>
-          If you have any questions or concerns about this Privacy Policy, please contact us at:
-        </p>
-        <p style={{ marginTop: '1rem' }}>
-          <strong>Email:</strong> privacy@civora.me
-          <br />
-          <strong>Website:</strong> https://civora.me/contact
+          If you have any questions or concerns about this Privacy Policy, please use our{' '}
+          <Link href="/contact">contact form</Link>.
         </p>
       </section>
 
       <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #eee' }}>
         <p style={{ fontSize: '0.9rem', color: '#666' }}>
           This privacy policy is effective as of the date stated above and applies to all users of
-          civora.me. By using our website, you consent to the terms of this Privacy Policy.
+          {SITE_HOST}. By using our website, you consent to the terms of this Privacy Policy.
         </p>
       </div>
     </LegalPageLayout>

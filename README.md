@@ -2,6 +2,8 @@
 
 A scholarship-discovery site for Nepali students: a curated list of scholarships a Nepali citizen can actually apply to, with deadlines, eligibility, coverage and links to the official application pages. Entries checked against their official source carry the date they were verified.
 
+Live at https://civoraaa.vercel.app
+
 ## What it does
 
 - **Scholarship list** (`/scholarships`) with search and filters for level, country, funding type and deadline. Filters live in the URL, so a view can be shared (`?level=masters&deadline=open`).
@@ -42,7 +44,7 @@ All variables are documented in [`.env.example`](.env.example). The ones that ma
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Origin used for canonical tags, the sitemap, robots.txt and feeds. Defaults to the Vercel production host, then `https://civora.me`. |
+| `NEXT_PUBLIC_SITE_URL` | Origin used for canonical tags, the sitemap, robots.txt and feeds. Defaults to the Vercel production host, then `https://civoraaa.vercel.app`. |
 | `ADMIN_API_TOKEN` | Enables the write API (`x-admin-token` header). Unset means the write routes return 404. |
 | `NEXT_PUBLIC_FORMSPREE_ID` | Form ID for the contact and footer forms. |
 
@@ -53,7 +55,7 @@ Deployed on Vercel from `main`. CI (`.github/workflows/ci.yml`) runs lint, type 
 ## Repository notes
 
 - `docs/archive/` holds old status and implementation notes from earlier versions of the project.
-- `frontend/`, `python_backend/` and most of `public/assets/` belong to earlier versions and are not used by the current app.
+- Most of `public/assets/` belongs to earlier versions and is not used by the current app.
 
 ## License
 

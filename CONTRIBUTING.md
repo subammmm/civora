@@ -427,7 +427,7 @@ If you have questions:
 1. Check existing [Issues](https://github.com/subammmm/civora/issues)
 2. Search [Discussions](https://github.com/subammmm/civora/discussions) (if enabled)
 3. Open a new issue with the "question" label
-4. Email: [Contact through website](https://civora.me/contact/)
+4. Email: [Contact through website](https://civoraaa.vercel.app/contact)
 
 ## Recognition
 

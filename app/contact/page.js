@@ -64,13 +64,6 @@ export default function ContactPage() {
               </p>
             </FormspreeForm>
           </div>
-
-          <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-            <p style={{ color: 'var(--gray-500)' }}>
-              You can also email us directly at{' '}
-              <a href="mailto:hello@civora.me" style={{ fontWeight: 600, color: 'var(--navy)' }}>hello@civora.me</a>
-            </p>
-          </div>
         </div>
       </section>
     </main>

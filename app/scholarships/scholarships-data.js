@@ -312,8 +312,8 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['University fees', 'Maintenance allowance (£23,152/year at the 2026-27 rate)', 'Airfare at the start and end of the course', 'Visa costs and health surcharge'],
-    deadline: 'December 8, 2026 or January 6, 2027, depending on your course',
-    deadlineDate: '2026-12-08',
+    deadline: 'January 6, 2027 for courses with the later deadline (closed December 8, 2026 for the others)',
+    deadlineDate: '2027-01-06',
     eligibility: [
       'Outstanding academic record',
       'Non-UK citizen applying to University of Cambridge',
@@ -480,7 +480,7 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition and mandatory fees', 'Housing and meals', 'Round-trip economy airfare', 'Monthly maintenance allowance', 'Health benefits'],
-    deadline: 'January 11, 2027 (opens December 1, 2026)',
+    deadline: 'January 11, 2027 (applications opened December 1, 2026)',
     deadlineDate: '2027-01-11',
     eligibility: [
       'Citizen of Nepal, aged 18 to 25',
@@ -488,8 +488,7 @@ export const scholarships = [
       'Must have one full year left at the home institution after the programme'
     ],
     lastVerified: '2026-11-19',
-    source: 'https://usefnepal.org/fulbright/global-undergrad-exchange-fellowship-ugrad/program-timeline',
-    url: 'https://usefnepal.org/fulbright/global-undergrad-exchange-fellowship-ugrad/?action=main',
+    url: 'https://usefnepal.org/fulbright/global-ugrad/',
     description: 'One-semester, non-degree exchange at a U.S. university (fall 2027 or spring 2028) for Nepali undergraduates. TOEFL is not needed to apply; shortlisted candidates take it free of charge.'
   },
   {
@@ -555,8 +554,8 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'partial',
     covers: ['Full or partial tuition fees only', 'Registration fees NOT covered (20,000 Baht per semester)', 'Living expenses NOT covered'],
-    deadline: 'December 10, 2026 (January 2027 intake); July 15, 2027 (August 2027 intake)',
-    deadlineDate: '2026-12-10',
+    deadline: 'July 15, 2027 (August 2027 intake); closed December 10, 2026 for the January 2027 intake',
+    deadlineDate: '2027-07-15',
     eligibility: [
       'Open to all nationalities, so Nepali citizens can apply',
       'Four-year bachelor\'s degree; IELTS Academic or AIT English test 5.0 for master\'s, 5.5 for doctoral',
@@ -680,7 +679,7 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'stipend',
     covers: ['NRs 48,000 per year for MBBS/BDS (5 years)', 'NRs 48,000 per year for BE/B.Tech (4 years)', 'NRs 36,000 per year for other 3-year bachelor\'s courses'],
-    deadline: 'November 29, 2026 (extended; 2026-27 round)',
+    deadline: 'Closed November 29, 2026 (2026-27 round); usually opens again in October or November',
     deadlineDate: '2026-11-29',
     eligibility: [
       'Nepali student in the first year of a regular undergraduate course at a recognised institute in Nepal',
@@ -780,7 +779,7 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'stipend',
     covers: ['CHF 2,450 per month', 'Compulsory health insurance premiums', 'Return flight allowance', 'One-time CHF 600 rental deposit grant', 'Tuition and semester fees NOT covered'],
-    deadline: 'November 27, 2026 (2027-28 round for Nepal)',
+    deadline: 'Closed November 27, 2026 (2027-28 round for Nepal); next round not yet announced',
     deadlineDate: '2026-11-27',
     eligibility: [
       'Nepal is on the official 2027-28 country list (research fellowship and PhD scholarship)',
