@@ -10,8 +10,8 @@ export const metadata = {
 export default function PrivacyPolicy() {
   return (
     <LegalPageLayout title="Privacy Policy" lastUpdated="December 24, 2026">
-      <section style={{ marginBottom: '2rem' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>1. Introduction</h2>
+      <section>
+        <h2>1. Introduction</h2>
         <p>
           Welcome to Civora ("we," "our," or "us"). We are committed to protecting your personal
           information and your right to privacy. This Privacy Policy explains how we collect, use,
@@ -19,10 +19,10 @@ export default function PrivacyPolicy() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>2. Information We Collect</h2>
+      <section>
+        <h2>2. Information We Collect</h2>
         <p>We may collect the following types of information:</p>
-        <ul style={{ marginLeft: '2rem', marginTop: '1rem' }}>
+        <ul>
           <li>
             <strong>Personal Data:</strong> When you contact us or use our services, we may collect
             your name, email address, and any other information you choose to provide.
@@ -47,10 +47,10 @@ export default function PrivacyPolicy() {
         </ul>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>3. How We Use Your Information</h2>
+      <section>
+        <h2>3. How We Use Your Information</h2>
         <p>We use the collected information for the following purposes:</p>
-        <ul style={{ marginLeft: '2rem', marginTop: '1rem' }}>
+        <ul>
           <li>To provide, maintain, and improve our services</li>
           <li>To respond to your inquiries and provide customer support</li>
           <li>To send you updates, newsletters, and marketing communications (with your consent)</li>
@@ -60,13 +60,13 @@ export default function PrivacyPolicy() {
         </ul>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>4. Data Sharing and Disclosure</h2>
+      <section>
+        <h2>4. Data Sharing and Disclosure</h2>
         <p>
           We do not sell, trade, or rent your personal information to third parties. We may share
           your information in the following circumstances:
         </p>
-        <ul style={{ marginLeft: '2rem', marginTop: '1rem' }}>
+        <ul>
           <li>
             <strong>Service Providers:</strong> We may share information with third-party service
             providers who perform services on our behalf (e.g., analytics, hosting, email delivery).
@@ -82,8 +82,8 @@ export default function PrivacyPolicy() {
         </ul>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>5. Data Retention</h2>
+      <section>
+        <h2>5. Data Retention</h2>
         <p>
           We retain your personal information only for as long as necessary to fulfill the purposes
           outlined in this Privacy Policy, unless a longer retention period is required or permitted
@@ -91,23 +91,23 @@ export default function PrivacyPolicy() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>6. Your Rights</h2>
+      <section>
+        <h2>6. Your Rights</h2>
         <p>Depending on your location, you may have the following rights regarding your personal data:</p>
-        <ul style={{ marginLeft: '2rem', marginTop: '1rem' }}>
+        <ul>
           <li>The right to access, update, or delete your information</li>
           <li>The right to rectification of inaccurate data</li>
           <li>The right to object to or restrict processing</li>
           <li>The right to data portability</li>
           <li>The right to withdraw consent</li>
         </ul>
-        <p style={{ marginTop: '1rem' }}>
+        <p>
           To exercise these rights, please contact us at the email address provided below.
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>7. Security</h2>
+      <section>
+        <h2>7. Security</h2>
         <p>
           We implement appropriate technical and organizational security measures to protect your
           personal information. However, no method of transmission over the internet or electronic
@@ -115,8 +115,8 @@ export default function PrivacyPolicy() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>8. Third-Party Links</h2>
+      <section>
+        <h2>8. Third-Party Links</h2>
         <p>
           Our website may contain links to third-party websites. We are not responsible for the
           privacy practices or content of these external sites. We encourage you to review their
@@ -124,8 +124,8 @@ export default function PrivacyPolicy() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>9. Children's Privacy</h2>
+      <section>
+        <h2>9. Children's Privacy</h2>
         <p>
           Our services are not directed to individuals under the age of 13. We do not knowingly
           collect personal information from children under 13. If we become aware that we have
@@ -133,8 +133,8 @@ export default function PrivacyPolicy() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>
+      <section>
+        <h2>
           10. Changes to This Privacy Policy
         </h2>
         <p>
@@ -144,16 +144,16 @@ export default function PrivacyPolicy() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>11. Contact Us</h2>
+      <section>
+        <h2>11. Contact Us</h2>
         <p>
           If you have any questions or concerns about this Privacy Policy, please use our{' '}
           <Link href="/contact">contact form</Link>.
         </p>
       </section>
 
-      <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #eee' }}>
-        <p style={{ fontSize: '0.9rem', color: '#666' }}>
+      <div>
+        <p>
           This privacy policy is effective as of the date stated above and applies to all users of
           {SITE_HOST}. By using our website, you consent to the terms of this Privacy Policy.
         </p>

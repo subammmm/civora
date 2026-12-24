@@ -1,13 +1,15 @@
 import './globals.css';
 import Link from 'next/link';
 import Script from 'next/script';
-import { Inter } from 'next/font/google';
+import { Hind, Khand } from 'next/font/google';
 import FormspreeForm from './components/FormspreeForm';
 import { scholarships, countryCount } from './scholarships/scholarships-data';
 import { openGraph } from '../lib/open-graph';
 import { SITE_HOST, SITE_URL } from '../lib/site';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+// Drawn as a pair for Latin and Devanagari: Khand for headings and calendar numerals, Hind for text.
+const khand = Khand({ weight: ['500', '700'], subsets: ['latin', 'devanagari'], display: 'swap', variable: '--font-khand' });
+const hind = Hind({ weight: ['400', '600'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-hind' });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,12 +50,12 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#1B2A4A',
+  themeColor: '#C4122F',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${khand.variable} ${hind.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -82,33 +84,10 @@ export default function RootLayout({ children }) {
         <div id="wrapper">
           <a href="#main-content" className="skip-to-content">Skip to content</a>
           <Header />
-          <div className="main-content">
-            {/* pages render their own <main>; a second one here nested landmarks */}
-            <div id="main-content">{children}</div>
-          </div>
+          {/* pages render their own <main>; a second one here nested landmarks */}
+          <div id="main-content">{children}</div>
           <Footer />
         </div>
-
-        <Script id="mobile-nav" strategy="afterInteractive">
-          {`
-            {
-              const toggle = document.querySelector('.nav-toggle');
-              const nav = document.getElementById('site-nav');
-              if (toggle && nav) {
-                toggle.addEventListener('click', function() {
-                  nav.classList.toggle('active');
-                  const isOpen = nav.classList.contains('active');
-                  toggle.setAttribute('aria-expanded', isOpen);
-                });
-                // Home is a client-side Link: close the menu when a nav item is followed.
-                nav.addEventListener('click', function() {
-                  nav.classList.remove('active');
-                  toggle.setAttribute('aria-expanded', false);
-                });
-              }
-            }
-          `}
-        </Script>
 
         {/* Production site only: no analytics from localhost or preview deployments. */}
         {process.env.NODE_ENV === 'production' && <Script id="google-analytics" strategy="afterInteractive">
@@ -135,34 +114,16 @@ export default function RootLayout({ children }) {
   );
 }
 
+const NAV = [['Scholarships', '/scholarships'], ['Guides', '/resources'], ['About', '/about'], ['Contact', '/contact']];
+
 function Header() {
   return (
-    <header className="site-header" role="banner">
-      <div className="header-inner">
-        <Link className="brand" href="/" aria-label="Civora Home">
-          🎓 Civora
-        </Link>
-
-        <nav id="site-nav" className="site-nav" role="navigation" aria-label="Main navigation">
-          <Link href="/" className="nav-item">Home</Link>
-          <Link href="/scholarships" className="nav-item">Scholarships</Link>
-          <a href="/resources" className="nav-item">Resources</a>
-          <a href="/about" className="nav-item">About</a>
-          <a href="/contact" className="nav-item">Contact</a>
+    <header className="site-header">
+      <div className="container">
+        <Link className="brand" href="/" aria-label="Civora home">Civora</Link>
+        <nav aria-label="Main navigation">
+          {NAV.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
-
-        <div className="header-controls">
-          <button
-            className="nav-toggle"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="site-nav"
-          >
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-          </button>
-        </div>
       </div>
     </header>
   );
@@ -175,54 +136,19 @@ function Footer() {
   const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID || 'xldpregr';
 
   return (
-    <footer className="site-footer" role="contentinfo">
-      <div className="footer-inner">
-        <div className="footer-grid">
-          {/* Brand */}
-          <div>
-            <span className="footer-brand">🎓 Civora</span>
-            <p className="footer-desc">
-              Helping Nepali students discover international scholarship opportunities. Entries are checked against, and link to, official sources.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <p className="footer-heading">Quick Links</p>
-            <ul className="footer-links">
-              <li><Link href="/scholarships">Scholarships</Link></li>
-              <li><a href="/resources">Resources</a></li>
-              <li><a href="/about">About</a></li>
-              <li><a href="/contact">Contact</a></li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <p className="footer-heading">Legal</p>
-            <ul className="footer-links">
-              <li><a href="/legal/privacy">Privacy Policy</a></li>
-              <li><a href="/legal/terms">Terms of Service</a></li>
-            </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <p className="footer-heading">Deadline Reminders</p>
-            <p className="footer-desc" style={{ marginBottom: '0.75rem' }}>
-              Get notified when scholarship deadlines are approaching.
-            </p>
-            <FormspreeForm className="footer-newsletter-input" formId={formspreeId} successMessage="Subscribed. Thank you!">
-              <input type="email" name="email" placeholder="Your email" required aria-label="Email for newsletter" />
-              <button type="submit">Subscribe</button>
-            </FormspreeForm>
-          </div>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-reminders">
+          <h2>Get deadline reminders</h2>
+          <FormspreeForm className="search-bar" formId={formspreeId} successMessage="Subscribed. Thank you!">
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email for deadline reminders" />
+            <button type="submit">Subscribe</button>
+          </FormspreeForm>
         </div>
-
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Civora. All rights reserved.</span>
-          <span>Scholarship data last checked: {lastChecked}</span>
-        </div>
+        <nav aria-label="Footer">
+          {[...NAV, ['Privacy', '/legal/privacy'], ['Terms', '/legal/terms']].map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+        <p>Civora is free and links only to official sources. Last data check: {lastChecked}. © {new Date().getFullYear()} Civora</p>
       </div>
     </footer>
   );
