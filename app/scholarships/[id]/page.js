@@ -53,6 +53,7 @@ export default async function ScholarshipPage({ params }) {
   return (
     <main className="container page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <header className={`masthead ${days !== null && days >= 0 ? '' : 'calm'}`}>
       <p><Link href="/scholarships">All scholarships</Link></p>
       <div className="record">
         <DateLeaf scholarship={s} now={now} large />
@@ -65,6 +66,7 @@ export default async function ScholarshipPage({ params }) {
           </div>
         </div>
       </div>
+      </header>
 
       <div className="record-body">
         <div className="prose">

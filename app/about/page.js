@@ -10,8 +10,10 @@ export default function AboutPage() {
   const verified = scholarships.filter((s) => s.lastVerified).length;
   return (
     <main className="container page">
-      <h1>About Civora</h1>
-      <p className="lede">A free list of scholarships abroad, kept for students in Nepal.</p>
+      <header className="masthead">
+        <h1>About Civora</h1>
+        <p className="lede">A free list of scholarships abroad, kept for students in Nepal.</p>
+      </header>
       <div className="prose">
         <p>
           Hi, I&apos;m <strong>Shubham Dhakal</strong>, a Nepali student. Civora started as my own research notes and grew

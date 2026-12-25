@@ -2,6 +2,7 @@ import './globals.css';
 import Link from 'next/link';
 import Script from 'next/script';
 import { Hind, Khand } from 'next/font/google';
+import Ridge from './components/Ridge';
 import FormspreeForm from './components/FormspreeForm';
 import { scholarships, countryCount } from './scholarships/scholarships-data';
 import { openGraph } from '../lib/open-graph';
@@ -137,6 +138,7 @@ function Footer() {
 
   return (
     <footer className="site-footer">
+      <Ridge />
       <div className="container">
         <div className="footer-reminders">
           <div>

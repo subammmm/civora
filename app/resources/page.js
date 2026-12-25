@@ -8,14 +8,16 @@ export const metadata = {
 export default function ResourcesPage() {
   return (
     <main className="container page">
-      <h1>Guides</h1>
-      <p className="lede">How to put an application together, written for applicants from Nepal.</p>
-      <nav className="toc" aria-label="On this page">
-        <a href="#personal-statement">Personal statement</a>
-        <a href="#recommendation-letters">Recommendation letters</a>
-        <a href="#english-tests">English tests</a>
-        <a href="#nepal-tips">Papers from Nepal</a>
-      </nav>
+      <header className="masthead">
+        <h1>Guides</h1>
+        <p className="lede">How to put an application together, written for applicants from Nepal.</p>
+        <nav className="toc" aria-label="On this page">
+          <a href="#personal-statement">Personal statement</a>
+          <a href="#recommendation-letters">Recommendation letters</a>
+          <a href="#english-tests">English tests</a>
+          <a href="#nepal-tips">Papers from Nepal</a>
+        </nav>
+      </header>
       <div className="prose">
           <section id="personal-statement">
             <h2>How to Write a Personal Statement</h2>
