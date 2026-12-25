@@ -940,6 +940,321 @@ export const scholarships = [
     source: 'https://oq.gov.kz/en/b-ship',
     url: 'https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=en',
     description: 'Kazakh government scholarship for foreign citizens at bachelor\'s, master\'s and PhD level. It pays tuition and a monthly allowance but not travel, accommodation, visa or insurance.'
+  },
+  {
+    id: 'gist-undergraduate-scholarship',
+    name: 'GIST Undergraduate Scholarship (International Admission)',
+    country: 'South Korea',
+    countryCode: 'south-korea',
+    countryFlag: '🇰🇷',
+    organizer: 'Gwangju Institute of Science and Technology (GIST)',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'Science and Engineering',
+    fieldCode: 'engineering',
+    fundingType: 'fully-funded',
+    covers: [
+      'Tuition waived for 8 semesters',
+      'Student allowance of 130,000 KRW per month',
+      'Meal allowance of 270,000 KRW per month',
+      'International allowance of 130,000 KRW per month with a GPA of 3.0 or above',
+      'One-time settlement subsidy of 200,000 KRW',
+      'One-way flight reimbursement'
+    ],
+    deadline: 'January 29, 2027 (Fall 2027 entry, opened December 1, 2026)',
+    deadlineDate: '2027-01-29',
+    eligibility: [
+      'High school graduate by July 31, 2027',
+      'Not a Korean citizen, and neither parent is a Korean citizen',
+      'English test score, plus one standardised result such as SAT, ACT, A-Level, IB, AP or a national school-leaving exam',
+      'One recommendation letter submitted online'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://www.gist.ac.kr/iuadm/html/sub03/0301.html',
+    url: 'https://ewww.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline.pdf',
+    description: 'International students admitted to a GIST bachelor\'s programme receive a tuition waiver and monthly allowances; about 15 are selected for Fall 2027.'
+  },
+  {
+    id: 'dgist-undergraduate-scholarship',
+    name: 'DGIST Undergraduate Scholarship (International Admission)',
+    country: 'South Korea',
+    countryCode: 'south-korea',
+    countryFlag: '🇰🇷',
+    organizer: 'Daegu Gyeongbuk Institute of Science and Technology (DGIST)',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'Science and Engineering',
+    fieldCode: 'engineering',
+    fundingType: 'fully-funded',
+    covers: [
+      'Tuition waived for 8 semesters',
+      'Financial aid of 328,500 KRW per month, excluding vacations',
+      'International student scholarship of 330,000 KRW per month',
+      'One-time settlement subsidy of 500,000 KRW'
+    ],
+    deadline: '~January 28, 2027 (Fall 2027 entry; DGIST says late January, so check the application portal)',
+    deadlineDate: '2027-01-28',
+    eligibility: [
+      'Not a Korean citizen, and neither parent is a Korean citizen',
+      'Earn at least 10 credits a semester and avoid academic probation to keep the monthly payments',
+      'Apply through the Study in Korea portal; the application fee is 50,000 KRW'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://www.dgist.ac.kr/iuadm/sub04_01.do',
+    url: 'https://www.dgist.ac.kr/iuadm/sub02_02.do',
+    description: 'International students admitted to the DGIST bachelor\'s programme receive a tuition waiver and monthly payments without a separate scholarship application.'
+  },
+  {
+    id: 'mbzuai-undergraduate-scholarship',
+    name: 'MBZUAI Undergraduate Scholarship',
+    country: 'United Arab Emirates',
+    countryCode: 'uae',
+    countryFlag: '🇦🇪',
+    organizer: 'Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'Artificial Intelligence',
+    fieldCode: 'engineering',
+    fundingType: 'fully-funded',
+    covers: [
+      'Full tuition',
+      'Cost of attendance; check the offer letter for the exact package'
+    ],
+    deadline: 'February 1, 2027 (Regular Decision, Fall 2027 entry)',
+    deadlineDate: '2027-02-01',
+    eligibility: [
+      'Open to international applicants',
+      'Average of at least 90% (or equivalent) in secondary school, with strong mathematics',
+      'IELTS Academic 6.5, TOEFL iBT 90 (4.5 on the new scale) or an equivalent test taken at a test centre',
+      'Every admitted student gets the scholarship; there is no separate application'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://mbzuai.ac.ae/admissions/undergraduate-admissions',
+    url: 'https://mbzuai.ac.ae/admissions/undergraduate-admissions',
+    description: 'MBZUAI in Abu Dhabi fully funds every student it admits to its bachelor\'s programmes in artificial intelligence.'
+  },
+  {
+    id: 'nyu-abu-dhabi-financial-support',
+    name: 'NYU Abu Dhabi Financial Support',
+    country: 'United Arab Emirates',
+    countryCode: 'uae',
+    countryFlag: '🇦🇪',
+    organizer: 'New York University Abu Dhabi',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'All Fields',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      'Need-based grant; the amount depends on the family\'s assessed financial need'
+    ],
+    deadline: 'January 5, 2027 (Regular Decision); CSS Profile due February 1, 2027',
+    deadlineDate: '2027-01-05',
+    eligibility: [
+      'Open to all students regardless of citizenship',
+      'Submit the CSS Profile (its site was offline in December 2026 and expected back on January 15)',
+      'Aged 17 or over by August 1 of the entry year'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html',
+    url: 'https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html',
+    description: 'NYU Abu Dhabi gives need-based grants to admitted undergraduates of any citizenship.'
+  },
+  {
+    id: 'yale-undergraduate-financial-aid',
+    name: 'Yale College Financial Aid',
+    country: 'USA',
+    countryCode: 'usa',
+    countryFlag: '🇺🇸',
+    organizer: 'Yale University',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'All Fields',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      '100% of the family\'s demonstrated financial need',
+      'Allowances for housing, meals and two return trips a year are counted in the need calculation'
+    ],
+    deadline: 'January 2, 2027 (Regular Decision); financial aid forms due February 15, 2027',
+    deadlineDate: '2027-01-02',
+    eligibility: [
+      'International students are considered for the same need-based aid as US applicants',
+      'Admission decisions do not consider ability to pay',
+      'Say on the admissions application that you want need-based aid'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://finaid.yale.edu/apply/prospective',
+    url: 'https://admissions.yale.edu/international',
+    description: 'Yale meets the full demonstrated financial need of admitted undergraduates, including international students.'
+  },
+  {
+    id: 'dartmouth-undergraduate-financial-aid',
+    name: 'Dartmouth College Financial Aid',
+    country: 'USA',
+    countryCode: 'usa',
+    countryFlag: '🇺🇸',
+    organizer: 'Dartmouth College',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'All Fields',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      'The family\'s demonstrated financial need, met through scholarship, loans and campus work',
+      'Allowance for travel to the US'
+    ],
+    deadline: 'January 1, 2027 (Regular Decision); financial aid materials due February 1, 2027',
+    deadlineDate: '2027-01-01',
+    eligibility: [
+      'International citizens are admitted on a need-blind basis',
+      'Aid depends on the family\'s assessed financial need'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://admissions.dartmouth.edu/glossary-term/application-deadline',
+    url: 'https://financialaid.dartmouth.edu/apply-aid/international-students',
+    description: 'Dartmouth meets the demonstrated financial need of admitted undergraduates, including international students.'
+  },
+  {
+    id: 'st-andrews-international-excellence',
+    name: 'St Andrews International Excellence Scholarship',
+    country: 'UK',
+    countryCode: 'uk',
+    countryFlag: '🇬🇧',
+    organizer: 'University of St Andrews',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'Selected schools (not Medicine)',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      'Full tuition fees for the length of the degree (one award)'
+    ],
+    deadline: 'January 27, 2027 (2027 entry)',
+    deadlineDate: '2027-01-27',
+    eligibility: [
+      'Overseas fee status, starting an undergraduate degree in 2027',
+      'Must have applied for a place; an offer is not needed first',
+      'Statement of motivation, one academic and one personal reference'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/undergraduate-scholarships/international-excellence-scholarship/',
+    url: 'https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/undergraduate-scholarships/international-excellence-scholarship/',
+    description: 'The University of St Andrews makes one full-tuition award to an overseas undergraduate; living costs are not included.'
+  },
+  {
+    id: 'ghent-doctoral-global-south',
+    name: 'Ghent University Doctoral Grants for the Global South (DOS)',
+    country: 'Belgium',
+    countryCode: 'belgium',
+    countryFlag: '🇧🇪',
+    organizer: 'Ghent University Special Research Fund (BOF)',
+    level: ['PhD'],
+    levelCode: 'phd',
+    field: 'All Fields',
+    fieldCode: 'all',
+    fundingType: 'stipend',
+    covers: [
+      'About €2,850 per month for the 24 months spent at Ghent'
+    ],
+    deadline: 'February 9, 2027, 23:59 Belgian time',
+    deadlineDate: '2027-02-09',
+    eligibility: [
+      'Nepal is on the call\'s list of eligible nationalities',
+      'A Ghent professor must agree to supervise the PhD',
+      'Proof of full-time funding for the other 24 months at a partner university in the Global South',
+      'At the start of the PhD'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://www.ugent.be/nl/onderzoek/financiering/bof/dos/call.pdf',
+    url: 'https://www.ugent.be/en/research/funding/bof/dos',
+    description: 'Ghent University funds the 24 months a doctoral candidate spends in Ghent of a four-year PhD shared with a partner university in the Global South.'
+  },
+  {
+    id: 'iccr-scholarships-nepal',
+    name: 'ICCR Scholarships for Nepali Students (India)',
+    country: 'India',
+    countryCode: 'india',
+    countryFlag: '🇮🇳',
+    organizer: 'Indian Council for Cultural Relations / Embassy of India, Kathmandu',
+    level: ['Bachelors', 'Masters', 'PhD'],
+    levelCode: 'undergraduate',
+    field: 'Most fields (not medical, paramedical or law)',
+    fieldCode: 'all',
+    fundingType: 'fully-funded',
+    covers: [
+      'Tuition fees paid to the university',
+      'Monthly stipend',
+      'House rent allowance',
+      'Air tickets where the scheme allows'
+    ],
+    deadline: '2027-28 dates not yet published (the embassy\'s 2026-27 deadline was April 15, 2026)',
+    deadlineDate: null,
+    eligibility: [
+      'Nepali nationals',
+      'Aged 18 to 35, or up to 40 for a PhD (2026-27 rule)',
+      'From 2027-28, IELTS 6.0 or TOEFL at CEFR B2',
+      'Apply on the A2A portal and submit the printed form to the embassy in Kathmandu or the consulate in Birgunj'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://www.indembkathmandu.gov.in/storage/images/tabs/1694945.pdf',
+    url: 'https://www.indembkathmandu.gov.in/education/news/scholarship',
+    description: 'ICCR funds Nepali nationals for bachelor\'s, master\'s and doctoral study at Indian universities.'
+  },
+  {
+    id: 'india-embassy-law-scholarship',
+    name: 'Embassy of India Law Scholarship Scheme',
+    country: 'India',
+    countryCode: 'india',
+    countryFlag: '🇮🇳',
+    organizer: 'Embassy of India, Kathmandu',
+    level: ['Bachelors', 'Masters'],
+    levelCode: 'undergraduate',
+    field: 'Law',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      'Reimbursement of tuition, admission and hostel fees up to NPR 640,000 per year'
+    ],
+    deadline: 'Application form not yet released (scheme announced September 25, 2026)',
+    deadlineDate: null,
+    eligibility: [
+      'Nepali citizen',
+      'Admitted to the first year of a BA LLB, LLB or LLM at one of India\'s top 20 law colleges in the NIRF ranking',
+      'No other Government of India or Government of Nepal scholarship for the course',
+      '60% or more each year to continue'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://www.indembkathmandu.gov.in/storage/press-release/9374935.pdf',
+    url: 'https://www.indembkathmandu.gov.in/media-detail/968',
+    description: 'The Embassy of India reimburses fees for Nepali students enrolled in law degrees at ranked Indian law colleges.'
+  },
+  {
+    id: 'government-of-ireland-ies',
+    name: 'Government of Ireland International Education Scholarships',
+    country: 'Ireland',
+    countryCode: 'ireland',
+    countryFlag: '🇮🇪',
+    organizer: 'Higher Education Authority (HEA)',
+    level: ['Masters', 'PhD'],
+    levelCode: 'graduate',
+    field: 'All Fields',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      'Stipend of €10,000 for one year (2026 call)',
+      'Full fee waiver from the host institution'
+    ],
+    deadline: '2027 call not yet published (the 2026 call closed March 12, 2026)',
+    deadlineDate: null,
+    eligibility: [
+      'From outside the EU/EEA, Switzerland and the UK',
+      'Conditional or final offer from an eligible Irish institution when applying'
+    ],
+    lastVerified: '2026-12-24',
+    source: 'https://hea.ie/assets/uploads/2026/01/2026-GOI-IES-Call-Document.pdf',
+    url: 'https://hea.ie/policy/internationalisation/goi-ies/',
+    description: 'The Irish government funds one year of master\'s, postgraduate diploma or doctoral study for students from outside Europe.'
   }
 ];
 
