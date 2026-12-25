@@ -82,7 +82,7 @@ export default function ResourcesPage() {
             <p>Most international scholarships require proof of English proficiency. Here&apos;s what you need to know.</p>
 
             <h3>Test Comparison</h3>
-            <div className="table-scroll">
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Test comparison">
               <table>
                 <thead>
                   <tr>

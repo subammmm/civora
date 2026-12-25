@@ -76,12 +76,15 @@ small { font-size: 0.875rem; }
 .site-header { border-top: 6px solid var(--red); }
 .site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.75rem; }
 .brand { font: 700 2.25rem/1 var(--display); color: var(--red); text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 clamp(0.875rem, 4vw, 1.5rem); }
 .site-header nav a { padding: 0.625rem 0; font-weight: 600; color: var(--ink); text-decoration: none; }
 .site-header nav a:hover { color: var(--red); }
 
 .site-footer { margin-top: clamp(4rem, 9vw, 7rem); background: var(--blue); color: #fff; }
 .site-footer .container { padding-block: 3rem; display: grid; gap: 2.5rem; }
+.footer-reminders p { margin-top: 0.75rem; }
+.footer-reminders a { color: #fff; font-weight: 600; }
+.feed-url { overflow-wrap: anywhere; }
 .footer-reminders { display: grid; gap: 1rem 3rem; align-items: center; grid-template-columns: 1fr; }
 .site-footer .search-bar { width: 100%; border-color: #fff; color: var(--ink); }
 .site-footer .search-bar button { background: var(--red); }
@@ -222,7 +225,10 @@ small { font-size: 0.875rem; }
 .form .btn { justify-self: start; }
 
 @media (min-width: 48rem) {
-  .footer-reminders { grid-template-columns: 1fr 1fr; }
+  .footer-reminders p { margin-top: 0.75rem; }
+.footer-reminders a { color: #fff; font-weight: 600; }
+.feed-url { overflow-wrap: anywhere; }
+.footer-reminders { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: 1fr 1fr; }
   .finder { grid-template-columns: 2fr 1.25fr 1fr 1fr 1fr; }
   .finder input { grid-column: auto; }

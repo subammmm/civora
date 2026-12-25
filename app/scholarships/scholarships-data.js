@@ -13,7 +13,7 @@ export const scholarships = [
     countryCode: 'usa',
     countryFlag: '🇺🇸',
     organizer: 'U.S. Department of State / USEF-Nepal',
-    level: ['Masters', 'PhD'],
+    level: ['Masters'],
     levelCode: 'graduate',
     field: 'All Fields',
     fieldCode: 'all',
@@ -22,13 +22,14 @@ export const scholarships = [
     deadline: 'Closed May 31, 2026 (2027-28 cohort); next cycle not yet announced',
     deadlineDate: '2026-05-31',
     eligibility: [
-      'Nepali citizen with bachelor\'s degree',
-      'Minimum 3 years work experience preferred',
-      'Strong English proficiency (TOEFL/IELTS)'
+      'Nepali citizen currently living in Nepal, with 16 years of education (four-year bachelor\'s, or bachelor\'s plus a full master\'s)',
+      'At least 3 years of full-time professional work in Nepal after the bachelor\'s, in a relevant field',
+      'Minimum 60% aggregate or 3.0 GPA',
+      'English and GRE tests are only needed after shortlisting (TOEFL 100+)'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://usefnepal.org/fulbright/ffsp/program-information/',
-    description: 'The Fulbright Program provides full funding for Nepali students to pursue graduate studies at U.S. universities. One of the most prestigious scholarships available.'
+    description: 'The Fulbright Foreign Student Program fully funds Nepali professionals for a master\'s degree at a U.S. university. Medicine and nursing are not covered.'
   },
   {
     id: 'chevening',
@@ -43,14 +44,14 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition fees', 'Monthly stipend', 'Return economy airfare', 'Arrival and departure allowances', 'Visa cost'],
-    deadline: 'Closed October 2026 (2027-28 round); applications usually open in August',
-    deadlineDate: '2026-10-31',
+    deadline: 'Closed October 6, 2026 (2027-28 round); applications usually open in August',
+    deadlineDate: '2026-10-06',
     eligibility: [
       'At least 2 years work experience',
       'Return to home country for 2 years after',
       'Apply to 3 eligible UK university courses'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.chevening.org/scholarship/nepal/',
     description: 'UK Government\'s global scholarship programme for future leaders. Covers a one-year Master\'s degree at any UK university.'
   },
@@ -66,8 +67,12 @@ export const scholarships = [
     field: 'All Fields',
     fieldCode: 'all',
     fundingType: 'fully-funded',
-    covers: ['Monthly stipend (€992 Master\'s / €1,300 PhD)', 'Health insurance (most programmes)', 'Travel allowance', 'One-off research allowance'],
-    deadline: 'Varies by programme — check the DAAD scholarship database',
+    covers: [
+      'Monthly stipend (€992 Master\'s; the PhD amount depends on the programme)',
+      'Health insurance (most programmes)',
+      'Travel allowance'
+    ],
+    deadline: 'Varies by programme. DAAD\'s application portal is offline after a December 17, 2026 cyberattack, until at least January 4, 2027; deadlines falling by January 10 will be extended',
     deadlineDate: null,
     eligibility: [
       'Bachelor\'s degree completed within last 6 years',
@@ -123,7 +128,7 @@ export const scholarships = [
       'Under 25 (Bachelor\'s) or under 40 (Graduate)',
       'No Korean ancestry required'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.studyinkorea.go.kr/en/plan/scholarship.do',
     description: 'South Korea\'s flagship scholarship includes 1 year of Korean language training before your degree program. One of the most generous packages available.'
   },
@@ -140,17 +145,18 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition', 'Free dormitory or accommodation subsidy', 'Monthly stipend (CNY 2,500 bachelor\'s / 3,000 master\'s / 3,500 PhD)', 'Medical insurance'],
-    deadline: 'Varies by track and university; the 2027-28 call for Nepal is not yet published',
-    deadlineDate: null,
+    deadline: 'December 30, 2026 (Poush 15, 2083, within office hours) for the Nepal government quota, 2027-28; direct university applications have their own dates',
+    deadlineDate: '2026-12-30',
     eligibility: [
       'Non-Chinese citizen in good health',
       'Bachelor\'s for Master\'s, Master\'s for PhD',
-      'Under 25 for a bachelor\'s, under 35 for a master\'s, under 40 for a PhD'
+      'Under 25 for a bachelor\'s, under 35 for a master\'s, under 40 for a PhD',
+      'Nepal government quota, bachelor\'s and master\'s: your rank in the latest Tribhuvan University entrance exam for the subject decides selection'
     ],
-    lastVerified: '2026-11-19',
-    source: 'https://www.campuschina.org/content/details3_74776.html',
-    url: 'https://www.campuschina.org/',
-    description: 'China\'s national scholarship covering study at over 280 Chinese universities. Two routes: the bilateral programme (apply through your home country\'s dispatching authority) or the university programme (apply directly to a designated Chinese university).'
+    lastVerified: '2026-12-24',
+    source: 'https://moest.gov.np/content/13705/scholarship-information-2083-09-01/',
+    url: 'https://moest.gov.np/content/13705/scholarship-information-2083-09-01/',
+    description: 'China\'s national scholarship. There are two routes. Bilateral: Nepalis apply through the Ministry of Education and Sports, only for the subjects and seats in its notice, and must work where the Government of Nepal assigns them afterwards. University: apply directly to a designated Chinese university. The link opens the ministry\'s bachelor\'s and master\'s notice; its PhD notice is separate, with the same deadline, and PhD applications are in person only.'
   },
   {
     id: 'turkiye',
@@ -172,7 +178,7 @@ export const scholarships = [
       'Minimum 70% GPA (Bachelor\'s) or 75% (Graduate)',
       'No Turkish citizenship'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.turkiyeburslari.gov.tr/',
     description: 'One of the most comprehensive scholarship programs in the world — covers everything including 1 year of Turkish language training.'
   },
@@ -183,22 +189,23 @@ export const scholarships = [
     countryCode: 'australia',
     countryFlag: '🇦🇺',
     organizer: 'Australian Government (DFAT)',
-    level: ['Masters', 'PhD'],
+    level: ['Masters'],
     levelCode: 'graduate',
     field: 'Development-related fields',
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition', 'Return airfare', 'Living allowance', 'Health insurance', 'Pre-course English support'],
-    deadline: '~April 30, 2027 (applications open February 1 and close April 30 each year; the 2027 round is not yet announced)',
+    deadline: '~April 30, 2027 (applications open in February 2027; the usual window is February 1 to April 30, but the exact 2027 dates are not yet announced)',
     deadlineDate: '2027-04-30',
     // Not fully verified in the Nov 2026 review: the yearly window and Nepal's eligibility are confirmed, but the level,
     // work-experience and English requirements for the next intake are not published yet.
     eligibility: [
       'Nepali citizen (eligible developing country)',
-      'Minimum 2 years work experience',
-      'IELTS 6.5 overall (no band below 6.0)'
+      'Minimum 3 years of relevant full-time work experience after the bachelor\'s degree',
+      'IELTS 6.5 overall (no band below 6.0); a lower score of 6.0 (no band below 5.5) is accepted for some groups'
     ],
     url: 'https://australiaawardsnepal.org/opportunities/',
+    lastVerified: '2026-12-24',
     description: 'Australian Government scholarships focusing on development outcomes. Scholars are expected to contribute to Nepal\'s development upon return.'
   },
   {
@@ -215,13 +222,13 @@ export const scholarships = [
     fundingType: 'fully-funded',
     covers: ['Participation costs (tuition)', 'Monthly allowance (€1,400, up to 24 months)', 'Contribution to travel and visa costs'],
     deadline: 'Varies by programme, mostly October 2026–January 2027',
-    deadlineDate: '2027-01-31',
+    deadlineDate: null,
     eligibility: [
       'Bachelor\'s degree in relevant field',
       'Strong academic record',
       'English proficiency (varies by program)'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en',
     description: 'Study in 2-3 European countries during your Master\'s degree. Over 100 joint programs available across all disciplines.'
   },
@@ -246,7 +253,7 @@ export const scholarships = [
       'Admitted to a participating academic institution',
       'Not more than 35 years old at the time of application'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.adb.org/work-with-us/careers/japan-scholarship-program',
     description: 'For development professionals from ADB member countries to study at top institutions across Asia-Pacific. Strong focus on development impact.'
   },
@@ -257,22 +264,22 @@ export const scholarships = [
     countryCode: 'usa',
     countryFlag: '🇺🇸',
     organizer: 'American Association of University Women',
-    level: ['Masters', 'PhD', 'Postdoc'],
+    level: ['Masters', 'PhD'],
     levelCode: 'graduate',
-    field: 'All Fields',
-    fieldCode: 'all',
+    field: 'STEM fields only',
+    fieldCode: 'engineering',
     fundingType: 'partial',
     covers: ['$20,000 stipend (Master\'s) or $25,000 (Doctorate)'],
     deadline: 'Closed September 17, 2026 (2027-28 awards); next cycle not yet announced',
     deadlineDate: '2026-09-17',
     eligibility: [
-      'Women only — non-U.S. citizens',
-      'Must hold equivalent of U.S. bachelor\'s degree',
-      'Plan to return to home country after studies'
+      'Women only; not a U.S. citizen, permanent resident or green-card applicant',
+      'Must hold the equivalent of a U.S. bachelor\'s degree, with a GPA of at least 3.5/4.0',
+      'Admitted to or enrolled in a first master\'s or first doctorate in a STEM field, full-time'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.aauw.org/resources/programs/fellowships-grants/international-fellowships/',
-    description: 'For women pursuing full-time graduate or postdoctoral study in the U.S. who plan to return to their home countries to advance careers.'
+    description: 'For women from outside the U.S. pursuing a first full-time master\'s or doctorate in a STEM field, mainly at U.S. institutions, who intend to serve their home countries or the communities they live in.'
   },
   {
     id: 'nz-scholarships',
@@ -292,9 +299,11 @@ export const scholarships = [
     eligibility: [
       'Citizen of eligible developing country (Nepal eligible)',
       'Meet English language requirements',
-      'Not a permanent resident of New Zealand'
+      'Not a permanent resident of New Zealand',
+      'At least one year of full-time work experience (or two years part-time), unless currently employed',
+      'Lived in home country for the two years before applying (some exceptions)'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://www.nzscholarships.govt.nz/international-tertiary-students/',
     url: 'https://www.nzscholarships.govt.nz/check-eligible-countries/',
     description: 'New Zealand Government scholarships supporting individuals from developing countries to gain skills that contribute to their home country\'s development. For Nepal: postgraduate certificate, postgraduate diploma, master\'s and PhD.'
@@ -319,7 +328,7 @@ export const scholarships = [
       'Non-UK citizen applying to University of Cambridge',
       'Commitment to improving the lives of others'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.gatescambridge.org/apply/timeline/',
     description: 'One of the most prestigious international scholarships — for outstanding applicants from outside the UK to pursue graduate study at Cambridge.'
   },
@@ -339,11 +348,11 @@ export const scholarships = [
     deadline: 'Closed October 6, 2026 (2027 cohort); 2028 cohort application opens June 2027',
     deadlineDate: '2026-10-06',
     eligibility: [
-      'Bachelor\'s degree from any country',
-      'Apply simultaneously to Stanford graduate program',
+      'First bachelor\'s degree earned in January 2020 or later (rule for the 2027 cohort; the 2028 rule is not yet published)',
+      'Apply simultaneously to a Stanford graduate program',
       'Demonstrated leadership and civic commitment'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://knight-hennessy.stanford.edu/admission',
     description: 'Stanford\'s premier fellowship for graduate students demonstrating independence of thought, purposeful leadership, and civic mindset.'
   },
@@ -356,20 +365,27 @@ export const scholarships = [
     organizer: 'French Ministry of Europe & Foreign Affairs',
     level: ['Masters', 'PhD'],
     levelCode: 'graduate',
-    field: 'Engineering, Sciences, Economics, Law, Political Science',
+    field: 'Biology & Health, Ecological Transition, Mathematics & Digital, Engineering, French History/Language/Civilization, Law & Political Science, Economics & Management',
     fieldCode: 'engineering',
-    fundingType: 'fully-funded',
-    covers: ['Monthly allowance (€1,200 Master\'s / €2,000 PhD)', 'Return airfare', 'Health insurance', 'Housing assistance', 'Cultural activities'],
+    fundingType: 'partial',
+    covers: [
+      'Monthly allowance (€1,200 Master\'s / €2,000 PhD)',
+      'International airfare (reimbursed up to a set limit)',
+      'Health insurance',
+      'Help finding housing',
+      'Cultural activities',
+      'Tuition NOT paid by Eiffel (recipients are exempt from tuition for national degrees at public institutions under the Ministry of Higher Education)'
+    ],
     deadline: 'January 6, 2027 (French institutions submit for you — their internal deadlines are earlier)',
     deadlineDate: '2027-01-06',
     eligibility: [
       'Non-French citizen, up to 29 years old (Masters) or 35 (PhD)',
-      'Not already residing in France',
-      'Applied through a French higher education institution'
+      '36-month PhD award: not already studying in France (shorter PhD awards are open to students already there)',
+      'Applied through a French higher education institution; direct applications are not accepted'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program',
-    description: 'France\'s prestigious scholarship targeting excellence in science, engineering, economics, and law. Candidates are nominated by French institutions.'
+    description: 'France\'s prestigious scholarship for master\'s and PhD students in seven science, humanities and social science areas. Candidates are nominated by French institutions.'
   },
   {
     id: 'schwarzman',
@@ -391,7 +407,7 @@ export const scholarships = [
       'Age 18-28 at time of enrollment',
       'English proficiency required'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.schwarzmanscholars.org/admissions/',
     description: 'A one-year Master\'s program at Tsinghua University in Beijing — designed to prepare future leaders to the geopolitical landscape of the 21st century.'
   },
@@ -407,16 +423,22 @@ export const scholarships = [
     field: 'Peace & Conflict Resolution',
     fieldCode: 'all',
     fundingType: 'fully-funded',
-    covers: ['Tuition', 'Room and board', 'Travel', 'Internship expenses'],
-    deadline: '~May 15, 2027',
+    covers: [
+      'Tuition and fees',
+      'Room and board',
+      'Round-trip transportation',
+      'Internship and field-study expenses'
+    ],
+    deadline: 'May 15, 2027 (2028-29 fellowship; application opens February 2027)',
     deadlineDate: '2027-05-15',
     eligibility: [
-      'Strong commitment to peace and conflict resolution',
-      'Minimum 3 years relevant work experience',
-      'Proficiency in English + second language preferred'
+      'Bachelor\'s degree and proficiency in English',
+      'Full-time relevant peace or development experience: at least 3 years (master\'s) or 5 years (certificate)',
+      'Not currently enrolled in a degree; master\'s applicants need a 3-year gap since their last degree',
+      'Not an active Rotary member, a Rotary employee, or a close relative of one'
     ],
-    lastVerified: '2026-11-19',
-    url: 'https://www.rotary.org/en/our-programs/peace-fellowships',
+    lastVerified: '2026-12-24',
+    url: 'https://my.rotary.org/en/peace-fellowship-application',
     description: 'Study at one of Rotary\'s Peace Centers at leading universities worldwide. For professionals dedicated to peace, conflict resolution, and development.'
   },
   {
@@ -432,14 +454,15 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['$40,000 CAD per year for 36 months'],
-    deadline: 'October 17 each year (2026 round closed); universities set earlier internal deadlines',
-    deadlineDate: '2026-10-17',
+    deadline: 'Closed October 19, 2026 (direct applications to the agency); next round October 2027, exact date not confirmed. Universities set earlier internal deadlines',
+    deadlineDate: '2026-10-19',
     eligibility: [
-      'Already enrolled in a doctoral programme at an eligible Canadian institution',
+      'International students must be registered in a doctoral programme at an eligible Canadian institution by the deadline',
+      'No more than 36 months of full-time equivalent doctoral study completed by December 31 of the application year',
       'International students are eligible, but only up to 15% of awards go to them',
-      'Apply through your Canadian university'
+      'Apply through your Canadian university, or directly to the agency if your university has no quota'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program',
     description: 'Replaced the Vanier Canada Graduate Scholarships, which no longer accept applications. For students already doing a PhD in Canada — not an entry scholarship for applicants still in Nepal.'
   },
@@ -460,10 +483,10 @@ export const scholarships = [
     deadlineDate: null,
     eligibility: [
       'Non-EEA nationality (Nepal eligible)',
-      'First time studying in the Netherlands',
-      'Admitted to a participating Dutch university'
+      'No previous degree from an institution in the Netherlands',
+      'Applying for a full-time bachelor\'s or master\'s at a participating Dutch institution, and meeting that institution\'s own requirements'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://www.studyinnl.org/finances/nl-scholarship',
     description: 'A €5,000 grant for non-EEA students starting their first year of study at a participating Dutch university. Combine with other funding for full coverage.'
   },
@@ -476,20 +499,27 @@ export const scholarships = [
     organizer: 'U.S. Department of State / USEF-Nepal',
     level: ['Bachelors'],
     levelCode: 'undergraduate',
-    field: 'All Fields',
+    field: 'Listed fields only: STEM, Computer Science, AI, Data Science, Business, Economics, Agriculture, Aerospace, Earth Science, Manufacturing, Supply Chain and related',
     fieldCode: 'all',
     fundingType: 'fully-funded',
-    covers: ['Tuition and mandatory fees', 'Housing and meals', 'Round-trip economy airfare', 'Monthly maintenance allowance', 'Health benefits'],
+    covers: [
+      'Tuition',
+      'Living stipend',
+      'Academic allowances',
+      'Round-trip travel',
+      'Health insurance'
+    ],
     deadline: 'January 11, 2027 (applications opened December 1, 2026)',
     deadlineDate: '2027-01-11',
     eligibility: [
-      'Citizen of Nepal, aged 18 to 25',
-      'Enrolled in first- or second-year full-time undergraduate study at a Nepali institution',
-      'Must have one full year left at the home institution after the programme'
+      'Citizen of Nepal currently living in Nepal, at least 18 years old by August 1, 2027',
+      'Full-time undergraduate in Nepal in one of the listed fields of study',
+      'At least one semester of undergraduate study remaining after May 2028',
+      'Not a U.S. permanent resident; able to receive a J-1 visa and return home to finish the degree'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     url: 'https://usefnepal.org/fulbright/global-ugrad/',
-    description: 'One-semester, non-degree exchange at a U.S. university (fall 2027 or spring 2028) for Nepali undergraduates. TOEFL is not needed to apply; shortlisted candidates take it free of charge.'
+    description: 'One-semester, non-degree exchange at a U.S. university (fall 2027 or spring 2028) for Nepali undergraduates. Test scores are not needed to apply but will be asked for if you are shortlisted.'
   },
   {
     id: 'jj-wbgsp',
@@ -504,14 +534,15 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition', 'Monthly living stipend', 'Round-trip economy airfare', 'US$600 travel allowance per trip', 'Basic medical insurance'],
-    deadline: 'May 21, 2027 (window 2: March 29 – May 21, 2027; window 1: January 18 – February 26, 2027)',
-    deadlineDate: '2027-05-21',
+    deadline: 'Window 1: January 18 – February 26, 2027; window 2: March 29 – May 21, 2027 (your master\'s programme decides which window applies)',
+    deadlineDate: '2027-02-26',
     eligibility: [
-      'Nepal is on the official list of eligible World Bank member developing countries',
-      'Bachelor\'s degree earned at least 3 years ago plus at least 3 years of paid development-related work',
-      'Get admitted to a participating master\'s programme first: only candidates shortlisted by the university receive the scholarship application link'
+      'Nepal is on the official 2027 list of eligible countries; no dual citizenship of a developed country',
+      'Bachelor\'s degree earned at least 3 years ago, plus at least 3 years of paid development-related work in the past 6 years',
+      'In paid, full-time development-related work when you apply',
+      'Unconditionally admitted (except for funding) to a participating master\'s programme outside your home country: only candidates shortlisted by the university receive the scholarship application link'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://www.worldbank.org/en/programs/scholarships/jj-wbgsp',
     url: 'https://www.worldbank.org/en/programs/scholarships/jj-wbgsp',
     description: 'Funds a master\'s degree in a development-related field at participating universities. You apply to the university first; only shortlisted candidates are invited to apply for the scholarship.'
@@ -533,10 +564,11 @@ export const scholarships = [
     deadlineDate: '2027-03-31',
     eligibility: [
       'National of an ADB borrowing member country (ADB lists Nepal)',
-      'Bachelor\'s degree with a superior record and at least 2 years of full-time work experience after it',
-      'Not more than 35 years old; not living or working outside your home country'
+      '4-year bachelor\'s degree with a CGPA of 3.5 or above, and at least 2 years of full-time work experience after it',
+      'IELTS Academic 6 (writing and overall), AIT EET 6.0 or TOEFL 550',
+      'Not more than 35 years old; not living or working outside your home country; not already in a graduate programme'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://ait.ac.th/financial/asian-development-bank-japan-scholarship-program-adb-jsp/',
     url: 'https://ait.ac.th/financial/asian-development-bank-japan-scholarship-program-adb-jsp/',
     description: 'Full master\'s scholarship at AIT near Bangkok, funded by Japan through ADB. There is no separate form: apply through the AIT admission portal and state that you want to be considered.'
@@ -561,7 +593,7 @@ export const scholarships = [
       'Four-year bachelor\'s degree; IELTS Academic or AIT English test 5.0 for master\'s, 5.5 for doctoral',
       'PhD applicants need a master\'s degree with a CGPA of 3.50'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://ait.ac.th/financial/ait-scholarships/',
     url: 'https://ait.ac.th/financial/ait-scholarships/',
     description: 'Tuition-only awards (full or partial) decided by each AIT faculty at admission. Students pay registration fees and living costs themselves.'
@@ -586,7 +618,7 @@ export const scholarships = [
       'Master\'s degree with a GPA of at least 3.50 or equivalent',
       'IELTS Academic 6 (writing and overall) or equivalent, plus a dissertation research outline'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://ait.ac.th/financial/japanese-government-scholarships/',
     url: 'https://ait.ac.th/financial/japanese-government-scholarships/',
     description: 'Doctoral scholarship at AIT in two named programmes for students from listed Southeast and South Asian countries. The official page still shows the 2026 round; no 2027 date is posted.'
@@ -611,7 +643,7 @@ export const scholarships = [
       'Tick the KAIST scholarship box in the admission application; there is no separate application',
       'Keep a GPA above 2.7 out of 4.3 after the first year'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist',
     url: 'https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline',
     description: 'International students admitted to a KAIST bachelor\'s programme receive a tuition waiver, a small monthly stipend and health insurance. The competition is the admission itself.'
@@ -633,10 +665,10 @@ export const scholarships = [
     deadlineDate: '2027-02-05',
     eligibility: [
       'Open to international applicants for KAIST graduate programmes, so Nepali citizens can apply',
-      'Chosen inside the graduate admission application; admission and scholarship are decided separately',
+      'Select the KAIST scholarship option in the graduate admission application; there is no separate application',
       'The GDI-GTIP track is excluded'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship',
     url: 'https://admission.kaist.ac.kr/intl-graduate/Admission/YearlyTimelines',
     description: 'Tuition, health insurance and a research-linked stipend for international master\'s and PhD students at KAIST. The official page does not fix the stipend amount.'
@@ -653,18 +685,24 @@ export const scholarships = [
     field: 'Science and Engineering',
     fieldCode: 'engineering',
     fundingType: 'fully-funded',
-    covers: ['Full tuition', 'Living allowance of $20,000–30,000 per year', 'Housing', 'Medical and dental coverage', 'Relocation support'],
+    covers: [
+      'Full tuition and bench fees',
+      'Stipend of USD 20,000 per year for master\'s students, USD 25,000–30,000 for PhD students',
+      'Base accommodation',
+      'Health insurance',
+      'Relocation support (visa, relocation and travel costs)'
+    ],
     deadline: '~January 3, 2027 (fall 2027 entry, round 2; KAUST marks its dates as tentative)',
     deadlineDate: '2027-01-03',
     eligibility: [
       'KAUST states no nationality restriction and says it takes applications from all over the world; Nepal is not named explicitly',
-      'Bachelor\'s degree with a minimum GPA of 3.0',
-      'TOEFL iBT or IELTS 6.5'
+      'Relevant bachelor\'s degree for a master\'s, relevant master\'s degree for a PhD; minimum GPA of 3.0 out of 4',
+      'Academic IELTS 7 overall (6.5 in each section) or TOEFL iBT 5 overall on the new scale (4.5 in each section); some PhD students are admitted conditionally with lower scores'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://www.kaust.edu.sa/en/study/applying-to-kaust',
     url: 'https://admissions.kaust.edu.sa/how-to-apply/admission-timelines',
-    description: 'Admitted MS and PhD students at KAUST receive the fellowship: tuition, a living allowance, housing and medical cover.'
+    description: 'Admitted MS and PhD students at KAUST receive the fellowship: tuition, a living stipend, housing and health insurance.'
   },
   {
     id: 'india-golden-jubilee-gjss',
@@ -678,15 +716,19 @@ export const scholarships = [
     field: 'All Fields',
     fieldCode: 'all',
     fundingType: 'stipend',
-    covers: ['NRs 48,000 per year for MBBS/BDS (5 years)', 'NRs 48,000 per year for BE/B.Tech (4 years)', 'NRs 36,000 per year for other 3-year bachelor\'s courses'],
+    covers: [
+      'NRs 48,000 per year for MBBS/BDS (5 years)',
+      'NRs 48,000 per year for BE/B.Tech/B.Arch/BAMS (4 years)',
+      'NRs 36,000 per year for other bachelor\'s courses (3 years)'
+    ],
     deadline: 'Closed November 29, 2026 (2026-27 round); usually opens again in October or November',
     deadlineDate: '2026-11-29',
     eligibility: [
       'Nepali student in the first year of a regular undergraduate course at a recognised institute in Nepal',
-      'Aged 17 to 22 on July 1, with at least 70% aggregate in Class 12',
+      'Aged 17 to 22 on July 1, 2027 (2026-27 round), with at least 70% aggregate in Class 12',
       'Family income below NRs 200,000 per year and no other scholarship'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://www.indembkathmandu.gov.in/gjss',
     url: 'https://indembkathmandu.gov.in/education/news/scholarship',
     description: 'Annual stipend from the Government of India for Nepali undergraduates studying in Nepal, not abroad. Applications are made online when the scheme opens, usually in October or November.'
@@ -728,7 +770,10 @@ export const scholarships = [
     field: 'All Fields',
     fieldCode: 'all',
     fundingType: 'fully-funded',
-    covers: ['Course fees in full', 'Annual grant for living costs (at least £20,780 in 2025-26)'],
+    covers: [
+      'Course fees in full',
+      'Annual grant for living costs (at least the UKRI minimum doctoral stipend: £21,805 in 2026-27; 2027-28 rate not confirmed)'
+    ],
     deadline: 'The December 2026 or January 2027 deadline of your Oxford course (no separate application)',
     deadlineDate: null,
     eligibility: [
@@ -753,7 +798,11 @@ export const scholarships = [
     field: 'Selected Oxford graduate courses',
     fieldCode: 'all',
     fundingType: 'fully-funded',
-    covers: ['100% of course fees', 'Grant for living costs (at least £21,805)', 'Leadership development programme'],
+    covers: [
+      '100% of course fees',
+      'Grant for living costs (£21,805 in 2026-27; 2027-28 rate not confirmed)',
+      'Leadership development programme'
+    ],
     deadline: 'The December 2026 or January 2027 deadline of your Oxford course (2027-28 entry)',
     deadlineDate: null,
     eligibility: [
@@ -786,7 +835,7 @@ export const scholarships = [
       'Master\'s degree, maximum age 35, and a Swiss academic supervisor backing the application',
       'Apply through the online portal; the contact is the Embassy of Switzerland in Nepal'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf',
     url: 'https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance',
     description: 'Swiss federal scholarships for PhD study and research fellowships at Swiss universities. A monthly stipend rather than a full package: tuition and semester fees are not covered.'
@@ -809,11 +858,11 @@ export const scholarships = [
     eligibility: [
       'Open to any international student who needs a study permit, which includes Nepali citizens',
       'You must be nominated by your high school',
-      'In the final year of secondary school, or graduated no earlier than June of the previous year'
+      'In the final year of secondary school, or graduated no earlier than June 2026 (2027 entry), and not already in post-secondary study'
     ],
-    lastVerified: '2026-11-19',
-    source: 'https://future.utoronto.ca/pearson/about/',
-    url: 'https://future.utoronto.ca/pearson/about/',
+    lastVerified: '2026-12-24',
+    source: 'https://future.utoronto.ca/pearson-scholarships',
+    url: 'https://future.utoronto.ca/pearson-scholarships',
     description: 'Four-year undergraduate scholarship at the University of Toronto for international students nominated by their school. The 2027 entry round has closed.'
   },
   {
@@ -829,14 +878,15 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition and fees', 'Living stipend of CAD 2,300 per month during academic terms', 'One-time relocation grant', 'Mentorship and leadership programme'],
-    deadline: 'Closed August 19, 2026 (international applicants, 2027 entry); next round opens ~June 2027',
+    deadline: 'Closed August 19, 2026 (students and graduates of universities outside Canada and the US, 2027 entry; September 23 for those at Canadian or US universities); next round expected ~June 2027',
     deadlineDate: '2026-08-19',
     eligibility: [
       'International applicants (anyone who is not a Canadian citizen, permanent resident or refugee) are eligible; 10 of up to 30 scholarships go to them',
       'Recent or upcoming first bachelor\'s degree, or aged 30 or younger: check the exact cut-off dates for your round',
-      'Meet McGill\'s admission and language requirements for the chosen programme'
+      'Meet McGill\'s admission and language requirements for the chosen programme',
+      'Most applicants from Nepali universities need their university\'s endorsement: it is required for international applicants who did not attend a Canadian or participating university'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://mccallmacbainscholars.org/apply/',
     url: 'https://mccallmacbainscholars.org/apply/',
     description: 'Full scholarship for a master\'s or professional degree at McGill, selected on character, community engagement and leadership as well as academics. The international round for 2027 entry closed in August 2026.'
@@ -861,7 +911,7 @@ export const scholarships = [
       'Good grades in your last completed school or degree (at least 7 on the Romanian scale or equivalent)',
       'Bachelor\'s and master\'s are taught in Romanian (a preparatory language year is provided); a PhD may be in English'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://scholarships.studyinromania.gov.ro/scholarship-about',
     url: 'https://scholarships.studyinromania.gov.ro/',
     description: 'Annual Romanian state scholarships for non-EU citizens at bachelor\'s, master\'s and PhD level. Bachelor\'s and master\'s study is in Romanian; applications are accepted only through the official online platform.'
@@ -879,16 +929,16 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'partial',
     covers: ['Full tuition fees', 'Monthly allowance (depends on academic progress)', 'Travel, accommodation, visa and medical insurance NOT covered'],
-    deadline: 'Not yet announced for 2027-28',
-    deadlineDate: null,
+    deadline: '~May 31, 2027 (the rules set March 30 – May 31 each year; the 2027-28 call is not yet announced)',
+    deadlineDate: '2027-05-31',
     eligibility: [
       'Open to foreign citizens with no country restriction stated, so Nepali citizens can apply',
-      'Good grades for a bachelor\'s; a GPA of at least 2.33/4 in the previous degree for a master\'s or PhD',
+      'Good grades for a bachelor\'s; a GPA of at least 3.0/4 in the previous degree plus a language certificate (e.g. IELTS 5.5, with exemptions) for a master\'s or PhD',
       'Selection by documents, an online test and an online interview'
     ],
-    lastVerified: '2026-11-19',
+    lastVerified: '2026-12-24',
     source: 'https://oq.gov.kz/en/b-ship',
-    url: 'https://oq.gov.kz/en/b-ship',
+    url: 'https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=en',
     description: 'Kazakh government scholarship for foreign citizens at bachelor\'s, master\'s and PhD level. It pays tuition and a monthly allowance but not travel, accommodation, visa or insurance.'
   }
 ];

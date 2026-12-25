@@ -23,7 +23,7 @@ export default function ContactPage() {
             <option value="scholarship">Suggest a scholarship</option>
             <option value="feedback">Feedback or a correction</option>
             <option value="partnership">Partnership</option>
-            <option value="newsletter">Deadline reminders</option>
+            <option value="newsletter">Email list</option>
           </select>
         </label>
         <label>Message <textarea className="field" name="message" required rows="6" /></label>

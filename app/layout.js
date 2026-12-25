@@ -139,10 +139,17 @@ function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-reminders">
-          <h2>Get deadline reminders</h2>
-          <FormspreeForm className="search-bar" formId={formspreeId} successMessage="Subscribed. Thank you!">
-            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email for deadline reminders" />
-            <button type="submit">Subscribe</button>
+          <div>
+            <h2>Never miss a deadline</h2>
+            <p>
+              <a href={`webcal://${SITE_HOST}/api/scholarships/calendar.ics`}>Add every deadline to your calendar</a>.
+              It updates itself. Using Google Calendar? Choose “Add calendar, From URL” and paste{' '}
+              <span className="feed-url">https://{SITE_HOST}/api/scholarships/calendar.ics</span>
+            </p>
+          </div>
+          <FormspreeForm className="search-bar" formId={formspreeId} successMessage="You are on the list. Thank you!">
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email for news from Civora" />
+            <button type="submit">Join</button>
           </FormspreeForm>
         </div>
         <nav aria-label="Footer">
