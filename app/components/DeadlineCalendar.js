@@ -8,7 +8,7 @@ import MountainScene from './MountainScene';
 const WEEKDAYS = [['Sunday', 'आइत'], ['Monday', 'सोम'], ['Tuesday', 'मंगल'], ['Wednesday', 'बुध'], ['Thursday', 'बिही'], ['Friday', 'शुक्र'], ['Saturday', 'शनि']];
 const MONTHS_NE = ['जनवरी', 'फेब्रुअरी', 'मार्च', 'अप्रिल', 'मे', 'जुन', 'जुलाई', 'अगस्ट', 'सेप्टेम्बर', 'अक्टोबर', 'नोभेम्बर', 'डिसेम्बर'];
 
-// items: upcoming deadlines, soonest first, as { id, name, country, date: 'YYYY-MM-DD' }
+// items: upcoming deadlines, soonest first, as { id, name, country, date: 'YYYY-MM-DD', day: '3' or '~3' }
 export default function DeadlineCalendar({ items }) {
   const months = [...new Set(items.map((item) => item.date.slice(0, 7)))];
   const [index, setIndex] = useState(0);
@@ -31,9 +31,9 @@ export default function DeadlineCalendar({ items }) {
     <section className="patro" aria-label="Deadline calendar">
       <MountainScene />
       <header>
-        <button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0} aria-label="Previous month with deadlines">←</button>
+        <button type="button" onClick={() => setIndex(Math.max(index - 1, 0))} aria-disabled={index === 0} aria-label="Previous month with deadlines">←</button>
         <h2 aria-live="polite">{title} <span>{year}</span><small lang="ne">{MONTHS_NE[number - 1]}</small></h2>
-        <button type="button" onClick={() => setIndex(index + 1)} disabled={index === months.length - 1} aria-label="Next month with deadlines">→</button>
+        <button type="button" onClick={() => setIndex(Math.min(index + 1, months.length - 1))} aria-disabled={index === months.length - 1} aria-label="Next month with deadlines">→</button>
       </header>
       <table>
         <thead>
@@ -60,7 +60,7 @@ export default function DeadlineCalendar({ items }) {
         {inMonth.map((item) => (
           <li key={item.id} id={`due-${item.id}`}>
             <Link href={`/scholarships/${item.id}`} prefetch={false}>
-              <b>{Number(item.date.slice(8))}</b>
+              <b>{item.day}</b>
               <span>{item.name}<small>{item.country}</small></span>
             </Link>
           </li>

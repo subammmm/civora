@@ -1,23 +1,26 @@
 import Link from 'next/link';
+import { DeskScene } from '../components/PaperScenes';
+import { pageOpenGraph } from '../../lib/open-graph';
 
-export const metadata = {
-  title: 'Resources — Guides for Nepali Students',
-  description: 'Helpful guides for Nepali students: personal statements, recommendation letters, English tests (IELTS, TOEFL), and Nepal-specific application tips.',
-};
+const title = 'Resources — Guides for Nepali Students';
+const description = 'Helpful guides for Nepali students: personal statements, recommendation letters, English tests (IELTS, TOEFL), and Nepal-specific application tips.';
+export const metadata = { title, description, openGraph: pageOpenGraph(title, description) };
 
 export default function ResourcesPage() {
   return (
     <main className="container page">
-      <header className="masthead">
+      <header className="masthead with-art">
+        <div className="masthead-art"><DeskScene /></div>
         <h1>Guides</h1>
         <p className="lede">How to put an application together, written for applicants from Nepal.</p>
+      </header>
+      <div className="guide-body">
         <nav className="toc" aria-label="On this page">
           <a href="#personal-statement">Personal statement</a>
           <a href="#recommendation-letters">Recommendation letters</a>
           <a href="#english-tests">English tests</a>
           <a href="#nepal-tips">Papers from Nepal</a>
         </nav>
-      </header>
       <div className="prose">
           <section id="personal-statement">
             <h2>How to Write a Personal Statement</h2>
@@ -174,8 +177,9 @@ export default function ResourcesPage() {
               </p>
             </div>
           </section>
+        <div className="actions"><Link href="/scholarships?deadline=open" className="btn">See what is open now</Link></div>
       </div>
-      <Link href="/scholarships?deadline=open" className="btn">See what is open now</Link>
+      </div>
     </main>
   );
 }

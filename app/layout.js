@@ -42,8 +42,6 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@civora',
-    title: 'Civora — Find Your Path to Studying Abroad',
-    description: 'Discover verified international scholarships curated for Nepali students.',
     images: ['/assets/og-image.jpg'],
   },
   // './' resolves against each page's own path, so every page is its own canonical.

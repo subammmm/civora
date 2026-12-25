@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { daysLeft, matchesDeadline, DEADLINE_FILTERS } from '../lib/deadlines.js';
+import { daysLeft, matchesDeadline, dayLabel, DEADLINE_FILTERS } from '../lib/deadlines.js';
 
-const at = (iso) => Date.parse(iso);
+// Times are written as a clock in Nepal shows them.
+const at = (iso) => Date.parse(iso.replace('Z', '+05:45'));
 const s = { deadlineDate: '2027-01-15' };
 const undated = { deadlineDate: null };
 
-test('daysLeft is 0 for the whole deadline day (UTC) and negative right after it', () => {
+test('daysLeft is 0 for the whole deadline day in Nepal and negative right after it', () => {
   assert.equal(daysLeft(s, at('2027-01-15T00:00:00Z')), 0);
   assert.equal(daysLeft(s, at('2027-01-15T23:59:59Z')), 0);
   assert.equal(daysLeft(s, at('2027-01-16T00:00:00Z')), -1);
@@ -40,4 +41,9 @@ test('30d: 30 days out is in, 31 days out is out, closing today is in, passed an
 
 test('the advertised filter list is exactly what matchesDeadline understands', () => {
   assert.deepEqual(DEADLINE_FILTERS, ['open', 'passed', '30d']);
+});
+
+test('dayLabel keeps the ~ of a date the organiser has not confirmed', () => {
+  assert.equal(dayLabel({ deadline: '~January 3, 2027', deadlineDate: '2027-01-03' }), '~3');
+  assert.equal(dayLabel({ deadline: 'January 3, 2027', deadlineDate: '2027-01-03' }), '3');
 });
