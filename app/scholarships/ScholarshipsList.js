@@ -126,15 +126,14 @@ export default function ScholarshipsList({ initialNow }) {
     return s && s.deadlineDate && daysLeft(s, now) >= 0;
   });
 
-  const verifiedCount = scholarships.filter((s) => s.lastVerified).length;
-  const views = [['all', 'All', scholarships.length], ['open', 'Open now', openNow.length], ['soon', 'Closing in 30 days', closingSoon.length], ['saved', 'Saved', savedIds.length]];
+  const views = [['all', 'All', scholarships.length], ['open', 'Not closed', openNow.length], ['soon', 'Closing in 30 days', closingSoon.length], ['saved', 'Saved', savedIds.length]];
   const reset = () => { setSearch(''); clearAllFilters(); setView('all'); };
 
   return (
     <main className="container page">
       <h1>Scholarships</h1>
       <p className="lede">
-        {scholarships.length} programmes that take students from Nepal. {verifiedCount} were checked against the official site and say when.
+        {scholarships.length} programmes that take students from Nepal. Each one shows when it was last checked against its official source.
       </p>
 
       <div className="finder">

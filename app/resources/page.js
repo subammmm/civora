@@ -82,7 +82,7 @@ export default function ResourcesPage() {
             <p>Most international scholarships require proof of English proficiency. Here&apos;s what you need to know.</p>
 
             <h3>Test Comparison</h3>
-            <div className="table-scroll">
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Test comparison">
               <table>
                 <thead>
                   <tr>
@@ -96,23 +96,23 @@ export default function ResourcesPage() {
                 <tbody>
                   <tr>
                     <td><strong>IELTS Academic</strong></td>
-                    <td>Paper or Computer</td>
+                    <td>Computer (handwritten Writing at some centres)</td>
                     <td>2h 45min</td>
-                    <td>NPR 29,500</td>
+                    <td>About NPR 36,000</td>
                     <td>1.0 – 9.0</td>
                   </tr>
                   <tr>
                     <td><strong>TOEFL iBT</strong></td>
                     <td>Computer</td>
-                    <td>~2 hours</td>
-                    <td>~$200 USD</td>
-                    <td>0 – 120</td>
+                    <td>About 1.5 hours; allow 2</td>
+                    <td>About $205 USD</td>
+                    <td>1 – 6 (a 0 – 120 score is also shown until January 2028)</td>
                   </tr>
                   <tr>
                     <td><strong>Duolingo English Test</strong></td>
                     <td>Online (at home)</td>
                     <td>~1 hour</td>
-                    <td>$65 USD</td>
+                    <td>$70 USD</td>
                     <td>10 – 160</td>
                   </tr>
                 </tbody>
@@ -121,8 +121,8 @@ export default function ResourcesPage() {
 
             <h3>Typical Score Requirements</h3>
             <ul>
-              <li><strong>Most scholarships:</strong> IELTS 6.5 overall (no band below 6.0) or TOEFL 80+</li>
-              <li><strong>Top universities:</strong> IELTS 7.0+ or TOEFL 100+</li>
+              <li><strong>Most scholarships:</strong> IELTS 6.5 overall (no band below 6.0) or TOEFL 80+ (band 4 on the new scale)</li>
+              <li><strong>Top universities:</strong> IELTS 7.0+ or TOEFL 100+ (band 5 on the new scale)</li>
               <li><strong>Duolingo:</strong> 110+ (accepted by a growing number of universities)</li>
             </ul>
 
@@ -133,7 +133,7 @@ export default function ResourcesPage() {
               <li><a href="https://englishtest.duolingo.com/applicants" target="_blank" rel="noopener noreferrer"><strong>Duolingo Practice</strong></a> — Free practice test available</li>
             </ul>
 
-            <div className="tip"><p><strong>Test Centers in Nepal:</strong> IELTS is available through British Council (Kathmandu, Chitwan, Pokhara) and IDP. TOEFL centers operate in Kathmandu. Check official websites for current availability.
+            <div className="tip"><p><strong>Test Centers in Nepal:</strong> The British Council and IDP run IELTS on computer in Kathmandu and several other cities. TOEFL centers operate in Kathmandu. Fees change, so check the official sites before you book. Prices here were checked in December 2026.
               </p>
             </div>
           </section>
@@ -151,11 +151,14 @@ export default function ResourcesPage() {
 
             <h3>Attestation Process</h3>
             <ol>
-              <li>Get documents attested by your institution first</li>
-              <li>Then by the Ministry of Education (for academic documents)</li>
-              <li>Then by the Ministry of Foreign Affairs (for international use)</li>
+              <li>Get the certificate and transcript from your board or university, and have them verified there</li>
+              <li>Then by the certification branch of the Ministry of Education and Sports at Sanothimi, Bhaktapur</li>
+              <li>Then by the Department of Consular Services at Tripureshwor. Apply online at <a href="https://doc.nepalconsular.gov.np/other-documents" target="_blank" rel="noopener noreferrer">doc.nepalconsular.gov.np</a>, pay NPR 500 after approval, then take the originals to your appointment</li>
               <li>Some countries may require embassy attestation as well</li>
             </ol>
+
+            <h3>No Objection Certificate (NOC)</h3>
+            <p>To study abroad you also need a NOC from the Ministry of Education and Sports. Apply at <a href="https://noc.moest.gov.np" target="_blank" rel="noopener noreferrer">noc.moest.gov.np</a>, once for each level, subject and institution.</p>
 
             <h3>Common Financial Documentation</h3>
             <ul>
@@ -165,7 +168,7 @@ export default function ResourcesPage() {
               <li>Tax clearance certificates</li>
             </ul>
 
-            <div className="tip"><p><strong>Important:</strong> Start document preparation early — attestation in Nepal can take 2-4 weeks. Don&apos;t wait until the last minute.
+            <div className="tip"><p><strong>Important:</strong> Start document preparation early — attestation involves several offices. Don&apos;t wait until the last minute.
               </p>
             </div>
           </section>

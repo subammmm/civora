@@ -36,7 +36,7 @@ export default function Home() {
     <main>
       <div className="container hero">
         <div>
-          <h1>{openNow.length} scholarships abroad are still open to you</h1>
+          <h1>{openNow.length} scholarships abroad are still ahead of you</h1>
           <p className="lede">For students in Nepal. Every deadline in one calendar, every link to the official site.</p>
 
           <form className="search-bar" action="/scholarships" method="get" role="search">
@@ -49,7 +49,7 @@ export default function Home() {
             {[["Bachelors", "Bachelor’s"], ["Masters", "Master’s"], ["PhD", "PhD"]].map(([level, label]) => (
               <li key={level}>
                 <Link href={`/scholarships?deadline=open&level=${level.toLowerCase()}`}>
-                  {label} <span>{openNow.filter((s) => s.level.includes(level)).length} open</span>
+                  {label} <span>{openNow.filter((s) => s.level.includes(level)).length} ahead</span>
                 </Link>
               </li>
             ))}
