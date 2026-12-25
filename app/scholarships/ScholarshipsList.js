@@ -16,6 +16,9 @@ const LEVELS = ['Bachelors', 'Masters', 'PhD'];
 const ALIASES = { usa: 'United States of America US', uk: 'United Kingdom Britain England Scotland', uae: 'United Arab Emirates', 'south-korea': 'Korea' };
 const searchText = (s) => [s.name, s.id, s.country, ALIASES[s.countryCode], s.field, s.organizer, ...s.level].join(' ').toLowerCase();
 
+// What a student has to pay is never cut short, so it gets its own line.
+const isLimit = (text) => /not (covered|paid)|must pay/i.test(text);
+
 const DEFAULTS = { q: '', country: '', level: '', funding: '', deadline: 'all', sort: 'deadline' };
 const toQuery = (state) => new URLSearchParams(Object.entries(state).filter(([key, value]) => value !== DEFAULTS[key])).toString();
 
@@ -41,14 +44,14 @@ export default function ScholarshipsList({ scholarships, initialNow }) {
     try {
       const saved = JSON.parse(localStorage.getItem('civora-saved') || '[]');
       return saved.filter((id) => scholarships.some((s) => s.id === id));
-    } catch { return []; }
+    } catch { return null; } // storage is blocked or damaged
   }, [scholarships]);
 
   useEffect(() => {
     // Deliberate post-mount read of the clock and localStorage (not available while prerendering).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNow(Date.now());
-    const sync = () => setSavedIds(readSaved());
+    const sync = () => setSavedIds(readSaved() ?? []);
     sync();
     window.addEventListener('storage', sync); // saved in another tab
     return () => window.removeEventListener('storage', sync);
@@ -81,7 +84,7 @@ export default function ScholarshipsList({ scholarships, initialNow }) {
   };
 
   const toggleSave = (id) => {
-    const saved = readSaved();
+    const saved = readSaved() ?? savedIds;
     const next = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id];
     try { localStorage.setItem('civora-saved', JSON.stringify(next)); } catch {}
     setSavedIds(next);
@@ -194,8 +197,9 @@ export default function ScholarshipsList({ scholarships, initialNow }) {
                 <div>
                   <h3><Link href={`/scholarships/${s.id}`} prefetch={false}>{s.name}</Link></h3>
                   <p className="facts">{s.country}. {s.level.join(', ')}. <b>{FUNDING[s.fundingType]}</b></p>
-                  <p className="covers">Covers: {s.covers.join(', ')}.</p>
-                  <p className="fine deadline-note">Deadline: {s.deadline}</p>
+                  <p className="covers">Covers: {s.covers.filter((text) => !isLimit(text)).join(', ')}.</p>
+                  {s.covers.some(isLimit) && <p><b>Note:</b> {s.covers.filter(isLimit).join('. ')}.</p>}
+                  <p className="fine">Deadline: {s.deadline}</p>
                   <p className="fine">{s.lastVerified ? `Checked ${formatDate(s.lastVerified)}` : 'Not fully confirmed yet'}</p>
                 </div>
                 <div className="listing-actions">

@@ -18,6 +18,8 @@ function useDaysLeft(scholarship, renderedAt) {
 }
 
 function daysText(days) {
+  // The day is over in Nepal, but it may not be where the organiser is.
+  if (days === -1) return 'Check the site';
   if (days < 0) return 'Closed';
   if (days === 0) return 'Closes today';
   if (days === 1) return '1 day left';

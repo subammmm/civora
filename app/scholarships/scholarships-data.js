@@ -1301,7 +1301,7 @@ export const scholarships = [
     levelCode: 'undergraduate',
     field: 'Engineering, Natural Sciences and Business',
     fieldCode: 'engineering',
-    fundingType: 'fully-funded',
+    fundingType: 'partial',
     covers: [
       'Full tuition in the first term, then full or half depending on credits and GPA',
       'Living scholarship of 130,000, 330,000 or 630,000 KRW per month, set by UNIST at admission',
@@ -1336,8 +1336,7 @@ export const scholarships = [
     fundingType: 'fully-funded',
     covers: [
       'UNU Rector\'s and Resona Bank awards: full tuition, JPY 130,000 per month and travel to and from Japan up to a limit',
-      'Japan Foundation for UNU award: JPY 120,000 per month; tuition may be waived',
-      'Without an award, tuition is USD 12,000 per year'
+      'Japan Foundation for UNU award: JPY 120,000 per month; tuition may be waived'
     ],
     deadline: 'January 18, 2027, 10:00 Japan time (September 2027 entry)',
     deadlineDate: '2027-01-18',
@@ -1351,7 +1350,7 @@ export const scholarships = [
     lastVerified: '2026-12-25',
     source: 'https://unu.edu/ias/msc-scholarships',
     url: 'https://unu.edu/ias/masters-degree/sustainability',
-    description: 'The United Nations University in Tokyo offers several scholarships to students admitted to its two-year MSc in Sustainability. Awards are limited and what each one pays is different.'
+    description: 'The United Nations University in Tokyo offers several scholarships to students admitted to its two-year MSc in Sustainability. Awards are limited and what each one pays is different. Without an award, tuition is USD 12,000 per year.'
   },
   {
     id: 'ista-phd-program',

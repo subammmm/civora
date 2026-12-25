@@ -145,7 +145,7 @@ curl -X POST http://localhost:3000/api/scholarships \
 All tables have RLS enabled with these policies:
 - **Public Read**: Anyone can read scholarships and student stories
 - **Public Insert**: Anyone can submit contact forms and subscribe to newsletter
-- **Authenticated CRUD**: Only authenticated users can create/update/delete
+- **Writes**: only the server, with the service role key; signed-in users get no extra rights
 
 ---
 
