@@ -54,8 +54,7 @@ Deployed on Vercel from `main`. CI (`.github/workflows/ci.yml`) runs lint, type 
 
 ## Repository notes
 
-- `docs/archive/` holds old status and implementation notes from earlier versions of the project.
-- Most of `public/assets/` belongs to earlier versions and is not used by the current app.
+- `public/assets/downloads/` (sponsor letter template, financial checklist) and `public/assets/data/i18n.json` (translations, including Nepali) are kept from earlier versions but not linked from the app yet.
 
 ## License
 

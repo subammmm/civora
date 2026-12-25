@@ -34,7 +34,10 @@ const nextConfig = {
   },
 
   async redirects() {
-    return [{ source: '/privacy', destination: '/legal/privacy', permanent: true }];
+    return [
+      { source: '/privacy', destination: '/legal/privacy', permanent: true },
+      { source: '/psychometric-quiz.html', destination: '/scholarships', permanent: true },
+    ];
   },
 
   // Security headers

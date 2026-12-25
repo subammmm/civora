@@ -10,8 +10,8 @@ export const metadata = {
 export default function TermsOfService() {
   return (
     <LegalPageLayout title="Terms of Service" lastUpdated="December 24, 2026">
-      <section style={{ marginBottom: '2rem' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>1. Agreement to Terms</h2>
+      <section>
+        <h2>1. Agreement to Terms</h2>
         <p>
           By accessing and using Civora ("the Service," "we," "our," or "us") at {SITE_HOST}, you
           agree to be bound by these Terms of Service and all applicable laws and regulations. If
@@ -20,28 +20,28 @@ export default function TermsOfService() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>2. Use License</h2>
+      <section>
+        <h2>2. Use License</h2>
         <p>
           Permission is granted to temporarily access the materials (information or software) on
           Civora's website for personal, non-commercial transitory viewing only. This is the grant
           of a license, not a transfer of title, and under this license you may not:
         </p>
-        <ul style={{ marginLeft: '2rem', marginTop: '1rem' }}>
+        <ul>
           <li>Modify or copy the materials</li>
           <li>Use the materials for any commercial purpose or for any public display</li>
           <li>Attempt to decompile or reverse engineer any software contained on Civora's website</li>
           <li>Remove any copyright or other proprietary notations from the materials</li>
           <li>Transfer the materials to another person or "mirror" the materials on any other server</li>
         </ul>
-        <p style={{ marginTop: '1rem' }}>
+        <p>
           This license shall automatically terminate if you violate any of these restrictions and
           may be terminated by Civora at any time.
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>3. Disclaimer</h2>
+      <section>
+        <h2>3. Disclaimer</h2>
         <p>
           The materials on Civora's website are provided on an 'as is' basis. Civora makes no
           warranties, expressed or implied, and hereby disclaims and negates all other warranties
@@ -49,30 +49,30 @@ export default function TermsOfService() {
           fitness for a particular purpose, or non-infringement of intellectual property or other
           violation of rights.
         </p>
-        <p style={{ marginTop: '1rem' }}>
+        <p>
           Further, Civora does not warrant or make any representations concerning the accuracy,
           likely results, or reliability of the use of the materials on its website or otherwise
           relating to such materials or on any sites linked to this site.
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>4. Information Accuracy</h2>
+      <section>
+        <h2>4. Information Accuracy</h2>
         <p>
           While we strive to provide accurate and up-to-date information about scholarships and
           educational opportunities, we cannot guarantee the completeness, accuracy, or
           timeliness of this information. Users are responsible for verifying all information with
           official sources before making decisions based on content provided on our platform.
         </p>
-        <p style={{ marginTop: '1rem' }}>
+        <p>
           Scholarship eligibility and application requirements are subject to change
           without notice. Civora is not responsible for any decisions made based on outdated or
           inaccurate information.
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>5. Limitations</h2>
+      <section>
+        <h2>5. Limitations</h2>
         <p>
           In no event shall Civora or its suppliers be liable for any damages (including, without
           limitation, damages for loss of data or profit, or due to business interruption) arising
@@ -80,17 +80,17 @@ export default function TermsOfService() {
           Civora authorized representative has been notified orally or in writing of the possibility
           of such damage.
         </p>
-        <p style={{ marginTop: '1rem' }}>
+        <p>
           Because some jurisdictions do not allow limitations on implied warranties, or limitations
           of liability for consequential or incidental damages, these limitations may not apply to
           you.
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>6. User Conduct</h2>
+      <section>
+        <h2>6. User Conduct</h2>
         <p>You agree not to:</p>
-        <ul style={{ marginLeft: '2rem', marginTop: '1rem' }}>
+        <ul>
           <li>Use the Service for any unlawful purpose or to solicit others to perform unlawful acts</li>
           <li>Violate any international, federal, provincial, or state regulations, rules, laws, or local ordinances</li>
           <li>Infringe upon or violate our intellectual property rights or the intellectual property rights of others</li>
@@ -102,8 +102,8 @@ export default function TermsOfService() {
         </ul>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>7. External Links</h2>
+      <section>
+        <h2>7. External Links</h2>
         <p>
           Civora's website may contain links to third-party websites or services that are not owned
           or controlled by Civora. We have no control over, and assume no responsibility for, the
@@ -114,8 +114,8 @@ export default function TermsOfService() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>8. Intellectual Property</h2>
+      <section>
+        <h2>8. Intellectual Property</h2>
         <p>
           The Service and its original content, features, and functionality are and will remain the
           exclusive property of Civora and its licensors. The Service is protected by copyright,
@@ -124,8 +124,8 @@ export default function TermsOfService() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>9. Termination</h2>
+      <section>
+        <h2>9. Termination</h2>
         <p>
           We may terminate or suspend your access to our Service immediately, without prior notice
           or liability, for any reason whatsoever, including without limitation if you breach the
@@ -135,8 +135,8 @@ export default function TermsOfService() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>10. Indemnification</h2>
+      <section>
+        <h2>10. Indemnification</h2>
         <p>
           You agree to defend, indemnify, and hold harmless Civora and its licensee and licensors,
           and their employees, contractors, agents, officers, and directors, from and against any
@@ -146,8 +146,8 @@ export default function TermsOfService() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>11. Governing Law</h2>
+      <section>
+        <h2>11. Governing Law</h2>
         <p>
           These Terms shall be governed and construed in accordance with the laws of Nepal, without
           regard to its conflict of law provisions. Our failure to enforce any right or provision of
@@ -155,31 +155,31 @@ export default function TermsOfService() {
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>12. Changes to Terms</h2>
+      <section>
+        <h2>12. Changes to Terms</h2>
         <p>
           We reserve the right, at our sole discretion, to modify or replace these Terms at any
           time. If a revision is material, we will try to provide at least 30 days' notice prior to
           any new terms taking effect. What constitutes a material change will be determined at our
           sole discretion.
         </p>
-        <p style={{ marginTop: '1rem' }}>
+        <p>
           By continuing to access or use our Service after those revisions become effective, you
           agree to be bound by the revised terms. If you do not agree to the new terms, please stop
           using the Service.
         </p>
       </section>
 
-      <section style={{ marginBottom: '2rem', lineHeight: '1.8' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>13. Contact Us</h2>
+      <section>
+        <h2>13. Contact Us</h2>
         <p>
           If you have any questions about these Terms of Service, please use our{' '}
           <Link href="/contact">contact form</Link>.
         </p>
       </section>
 
-      <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #eee' }}>
-        <p style={{ fontSize: '0.9rem', color: '#666' }}>
+      <div>
+        <p>
           These terms are effective as of the date stated above. By using {SITE_HOST}, you
           acknowledge that you have read, understood, and agree to be bound by these Terms of
           Service.

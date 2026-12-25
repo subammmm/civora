@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { scholarships } from './scholarships-data';
 import { daysLeft, matchesDeadline } from '../../lib/deadlines';
+import DateLeaf from '../components/DateLeaf';
 
 const CALENDAR_URL = '/api/scholarships/calendar.ics';
 const formatDate = (isoDate) =>
@@ -13,8 +14,9 @@ const formatDate = (isoDate) =>
 const countryNames = Object.fromEntries([...scholarships].reverse().map((s) => [s.countryCode, s.country]));
 const getCountryLabel = (code) => countryNames[code] || code;
 
+const FUNDING = { 'fully-funded': 'Fully funded', partial: 'Partly funded', stipend: 'Stipend' };
 const LEVELS = ['Bachelors', 'Masters', 'PhD'];
-const levelLabel = (value) => LEVELS.find((l) => l.toLowerCase() === value) || '';
+const isLevel = (value) => LEVELS.some((l) => l.toLowerCase() === value);
 
 // initialNow: the time the page was rendered on the server, so the prerendered HTML already sorts and labels
 // deadlines correctly; the clock is read again after mount.
@@ -34,7 +36,7 @@ export default function ScholarshipsList({ initialNow }) {
     const q = params.get('q');
     if (q) setSearch(q);
     const level = params.get('level');
-    if (levelLabel(level)) setFilters((prev) => ({ ...prev, level }));
+    if (isLevel(level)) setFilters((prev) => ({ ...prev, level }));
     if (params.get('deadline') === '30d') setView('soon');
     if (params.get('deadline') === 'open') setView('open');
     try {
@@ -124,209 +126,83 @@ export default function ScholarshipsList({ initialNow }) {
     return s && s.deadlineDate && daysLeft(s, now) >= 0;
   });
 
+  const verifiedCount = scholarships.filter((s) => s.lastVerified).length;
+  const views = [['all', 'All', scholarships.length], ['open', 'Open now', openNow.length], ['soon', 'Closing in 30 days', closingSoon.length], ['saved', 'Saved', savedIds.length]];
+  const reset = () => { setSearch(''); clearAllFilters(); setView('all'); };
+
   return (
-    <main>
-      <section className="section">
-        <div className="container">
-          <h1>Scholarships</h1>
-          <p className="subtext">
-            Browse {scholarships.length} scholarships for Nepali students; {scholarships.filter((s) => s.lastVerified).length} were checked against official sources and say so on the card. All links go directly to official application portals.
-          </p>
+    <main className="container page">
+      <h1>Scholarships</h1>
+      <p className="lede">
+        {scholarships.length} programmes that take students from Nepal. {verifiedCount} were checked against the official site and say when.
+      </p>
 
-          <input
-            className="search-input"
-            type="text"
-            aria-label="Search scholarships"
-            placeholder="Search by name, country, or field..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            style={{ width: '100%' }}
-          />
+      <div className="finder">
+        <input className="field" type="search" aria-label="Search scholarships" placeholder="Name, country or field" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select className="field" aria-label="Filter by country" value={filters.country} onChange={(e) => updateFilter('country', e.target.value)}>
+          <option value="">All countries</option>
+          {uniqueCountries.map(code => <option key={code} value={code}>{getCountryLabel(code)}</option>)}
+        </select>
+        <select className="field" aria-label="Filter by level" value={filters.level} onChange={(e) => updateFilter('level', e.target.value)}>
+          <option value="">All levels</option>
+          {LEVELS.map(l => <option key={l} value={l.toLowerCase()}>{l}</option>)}
+        </select>
+        <select className="field" aria-label="Filter by funding" value={filters.funding} onChange={(e) => updateFilter('funding', e.target.value)}>
+          <option value="">Any funding</option>
+          {Object.entries(FUNDING).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+        <select className="field" aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="deadline">Soonest first</option>
+          <option value="name">A to Z</option>
+        </select>
+      </div>
 
-          <div className="tabs" style={{ marginTop: '1rem' }}>
-            <button className={`tab ${view === 'all' ? 'active' : ''}`} aria-pressed={view === 'all'} onClick={() => setView('all')}>
-              All Scholarships ({scholarships.length})
-            </button>
-            <button className={`tab ${view === 'open' ? 'active' : ''}`} aria-pressed={view === 'open'} onClick={() => setView('open')}>
-              Open now ({openNow.length})
-            </button>
-            <button className={`tab ${view === 'soon' ? 'active' : ''}`} aria-pressed={view === 'soon'} onClick={() => setView('soon')}>
-              ⏰ Closing soon ({closingSoon.length})
-            </button>
-            <button className={`tab ${view === 'saved' ? 'active' : ''}`} aria-pressed={view === 'saved'} onClick={() => setView('saved')}>
-              ♥ Saved ({savedIds.length})
-            </button>
-          </div>
+      <div className="tabs" role="group" aria-label="Show">
+        {views.map(([value, label, count]) => (
+          <button key={value} aria-pressed={view === value} onClick={() => setView(value)}>{label} <span>{count}</span></button>
+        ))}
+      </div>
 
-          <p className="calendar-links">
-            {view === 'saved' && exportableIds.length > 0 && (
-              <a href={`${CALENDAR_URL}?ids=${exportableIds.join(',')}`} download>
-                Export saved deadlines to calendar (.ics)
-              </a>
-            )}
-            <a href={CALENDAR_URL}>Calendar feed of all open deadlines (.ics)</a>
-            <a href="/feed.xml">Atom feed of updates</a>
-          </p>
+      <p className="result-line">
+        <span role="status">{filtered.length === 1 ? '1 scholarship' : `${filtered.length} scholarships`}</span>
+        {(hasActiveFilters || search) && <button className="text-button" onClick={() => { setSearch(''); clearAllFilters(); }}>Clear filters</button>}
+        {view === 'saved' && exportableIds.length > 0 && <a href={`${CALENDAR_URL}?ids=${exportableIds.join(',')}`} download>Add saved deadlines to my calendar</a>}
+      </p>
 
-          <div className="filter-section" style={{ marginTop: '1.25rem' }}>
-            <select
-              className="filter-select"
-              aria-label="Filter by country"
-              value={filters.country}
-              onChange={(e) => updateFilter('country', e.target.value)}
-            >
-              <option value="">All Countries</option>
-              {uniqueCountries.map(code => (
-                <option key={code} value={code}>{getCountryLabel(code)}</option>
-              ))}
-            </select>
-
-            <select
-              className="filter-select"
-              aria-label="Filter by level"
-              value={filters.level}
-              onChange={(e) => updateFilter('level', e.target.value)}
-            >
-              <option value="">All Levels</option>
-              {LEVELS.map(l => <option key={l} value={l.toLowerCase()}>{l}</option>)}
-            </select>
-
-            <select
-              className="filter-select"
-              aria-label="Filter by funding type"
-              value={filters.funding}
-              onChange={(e) => updateFilter('funding', e.target.value)}
-            >
-              <option value="">All Types</option>
-              <option value="fully-funded">Fully Funded</option>
-              <option value="partial">Partial</option>
-              <option value="stipend">Stipend</option>
-            </select>
-
-            <select
-              className="filter-select"
-              aria-label="Sort by"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="deadline">Deadline (Soonest)</option>
-              <option value="name">Name (A-Z)</option>
-            </select>
-
-            {hasActiveFilters && (
-              <button className="btn-outline btn-sm" onClick={clearAllFilters}>
-                Clear All
-              </button>
-            )}
-          </div>
-
-          {hasActiveFilters && (
-            <div className="filter-pills">
-              {filters.country && (
-                <span className="filter-pill">
-                  Country: {getCountryLabel(filters.country)} <button aria-label="Remove country filter" onClick={() => updateFilter('country', '')}>×</button>
-                </span>
-              )}
-              {filters.level && (
-                <span className="filter-pill">
-                  Level: {levelLabel(filters.level)} <button aria-label="Remove level filter" onClick={() => updateFilter('level', '')}>×</button>
-                </span>
-              )}
-              {filters.funding && (
-                <span className="filter-pill">
-                  Funding: {filters.funding === 'fully-funded' ? 'Fully Funded' : filters.funding.charAt(0).toUpperCase() + filters.funding.slice(1)} <button aria-label="Remove funding filter" onClick={() => updateFilter('funding', '')}>×</button>
-                </span>
-              )}
-            </div>
-          )}
-
-          <p style={{ marginTop: '1rem', color: 'var(--gray-500)', fontSize: '0.875rem' }}>
-            Showing {filtered.length} of {scholarships.length} scholarships
-          </p>
-
-          {filtered.length > 0 ? (
-            <div className="feature-grid">
-              {filtered.map(s => (
-                <div className="card scholarship-card" key={s.id}>
-                  <div className="card-header">
-                    <span className="card-country">
-                      <span className="flag">{s.countryFlag}</span> {s.country}
-                    </span>
-                    <button
-                      className={`card-bookmark ${savedIds.includes(s.id) ? 'saved' : ''}`}
-                      onClick={() => toggleSave(s.id)}
-                      aria-label={`${savedIds.includes(s.id) ? 'Unsave' : 'Save'} ${s.name}`}
-                    >
-                      {savedIds.includes(s.id) ? '♥' : '♡'}
-                    </button>
-                  </div>
-                  <h3><Link href={`/scholarships/${s.id}`} prefetch={false}>{s.name}</Link></h3>
-                  <p className="card-organizer">{s.organizer}</p>
-                  <div className="card-badges">
-                    {s.level.map(l => <span key={l} className="badge badge-level">{l}</span>)}
-                    <span className={`badge badge-funding ${s.fundingType === 'fully-funded' ? 'fully-funded' : ''}`}>
-                      {s.fundingType === 'fully-funded' ? 'Fully Funded' : s.fundingType === 'partial' ? 'Partial Funding' : 'Stipend'}
-                    </span>
-                  </div>
-                  <ul className="card-covers">
-                    {s.covers.map(c => <li key={c}>{c}</li>)}
-                  </ul>
-                  {(() => {
-                    const days = daysLeft(s, now);
-                    return (
-                      <span className={`card-deadline ${days !== null && days >= 0 && days <= 30 ? 'urgent' : ''}`}>
-                        📅 {s.deadline} {days === null ? '' : days > 0 ? `(${days} ${days === 1 ? 'day' : 'days'} left)` : days === 0 ? '(closes today)' : '(deadline passed — check the official site for the next cycle)'}
-                      </span>
-                    );
-                  })()}
-                  <ul className="card-eligibility">
-                    {s.eligibility.map((e, i) => <li key={i}>{e}</li>)}
-                  </ul>
-                  <div className="card-actions">
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm">
-                      Apply Now →
-                    </a>
-                    <Link href={`/scholarships/${s.id}`} prefetch={false} className="btn-outline btn-sm" aria-label={`Details of ${s.name}`}>
-                      Details
-                    </Link>
-                    {s.deadlineDate && daysLeft(s, now) >= 0 && (
-                      <a href={`${CALENDAR_URL}?ids=${s.id}`} download className="btn-outline btn-sm" aria-label={`Add ${s.name} deadline to calendar`}>
-                        📅 Add to calendar
-                      </a>
-                    )}
-                  </div>
-                  {s.lastVerified && (
-                    <p className="card-verified">Verified {formatDate(s.lastVerified)}</p>
-                  )}
+      {filtered.length > 0 ? (
+        <ul className="listing">
+          {filtered.map(s => {
+            const days = daysLeft(s, now);
+            const saved = savedIds.includes(s.id);
+            return (
+              <li key={s.id} className={days !== null && days < 0 ? 'passed' : ''}>
+                <DateLeaf scholarship={s} now={now} />
+                <div>
+                  <h2><Link href={`/scholarships/${s.id}`} prefetch={false}>{s.name}</Link></h2>
+                  <p className="facts">{s.country}. {s.level.join(', ')}. <b>{FUNDING[s.fundingType]}</b></p>
+                  <p>Covers: {s.covers.join(', ')}.</p>
+                  <p className="fine">Deadline: {s.deadline}{s.lastVerified ? `. Checked ${formatDate(s.lastVerified)}` : '. Not fully confirmed yet'}</p>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-              <p style={{ fontSize: '1.125rem', color: 'var(--gray-500)' }}>
-                {view === 'soon' ? 'No deadlines in the next 30 days match your search' : view === 'open' ? 'No open scholarships match your search' : view === 'saved' && savedIds.length === 0 ? 'No saved scholarships yet — tap ♡ on a card to save it' : 'No scholarships match your search'}
-              </p>
-              <button
-                className="btn-primary btn-sm"
-                onClick={() => {
-                  setSearch('');
-                  clearAllFilters();
-                  setView('all');
-                }}
-                style={{ marginTop: '1rem' }}
-              >
-                Reset Filters
-              </button>
-            </div>
-          )}
-
-          <div style={{ marginTop: '2rem', padding: '1.25rem', background: 'var(--gray-100)', borderRadius: '8px', borderLeft: '4px solid var(--gold)' }}>
-            <p style={{ color: 'var(--gray-500)', fontSize: '0.8125rem', marginBottom: 0 }}>
-              <strong>Disclaimer:</strong> Entries marked &quot;Verified&quot; were checked against the official site on that date; the others could not be fully confirmed yet. Dates marked with ~ haven&apos;t been officially confirmed yet. Always verify with the official scholarship website before applying.
-            </p>
-          </div>
+                <div className="listing-actions">
+                  <button className="btn-quiet" aria-pressed={saved} onClick={() => toggleSave(s.id)} aria-label={`${saved ? 'Remove' : 'Save'} ${s.name}`}>{saved ? 'Saved' : 'Save'}</button>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn" aria-label={`Official site of ${s.name}`}>Official site</a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <div className="empty">
+          <h2>{view === 'saved' && savedIds.length === 0 ? 'Nothing saved yet' : 'Nothing matches'}</h2>
+          <p>{view === 'saved' && savedIds.length === 0 ? 'Press Save on a scholarship and it stays here, on this device.' : 'Try a shorter search, or take a filter off.'}</p>
+          <button className="btn" onClick={reset}>Show all scholarships</button>
         </div>
-      </section>
+      )}
+
+      <p className="fine">
+        A date with ~ has not been confirmed by the organiser yet. Always check the official site before you apply.
+        {' '}Follow along: <a href={CALENDAR_URL}>calendar feed of open deadlines</a>, <a href="/feed.xml">news feed of changes</a>.
+      </p>
     </main>
   );
 }

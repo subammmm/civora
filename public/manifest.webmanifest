@@ -4,8 +4,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F8F9FA",
-  "theme_color": "#1B2A4A",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C4122F",
   "description": "Opening doors for Nepali students to study, work, and belong anywhere in the world",
   "icons": [
     {
