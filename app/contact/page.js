@@ -10,8 +10,10 @@ export default function ContactPage() {
 
   return (
     <main className="container page">
-      <h1>Contact</h1>
-      <p className="lede">Ask a question, correct a deadline, or suggest a scholarship. We usually reply within 48 hours.</p>
+      <header className="masthead">
+        <h1>Contact</h1>
+        <p className="lede">Ask a question, correct a deadline, or suggest a scholarship. We usually reply within 48 hours.</p>
+      </header>
       <FormspreeForm id="contact-form" className="form" formId={formspreeId} successMessage="Thank you, your message has been sent.">
         <input type="text" name="_gotcha" hidden tabIndex="-1" autoComplete="off" />
         <label>Name <input className="field" type="text" name="name" autoComplete="name" required /></label>

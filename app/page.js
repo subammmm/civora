@@ -1,7 +1,7 @@
 import { scholarships } from "./scholarships/scholarships-data";
 import { daysLeft, matchesDeadline } from "../lib/deadlines";
 import { openGraph } from "../lib/open-graph";
-import DateLeaf from "./components/DateLeaf";
+import { daysText } from "./components/DateLeaf";
 import DeadlineCalendar from "./components/DeadlineCalendar";
 import Link from "next/link";
 
@@ -21,6 +21,8 @@ const GUIDES = [
   ["nepal-tips", "Papers from Nepal", "Transcripts, attestation and bank documents, in order."],
 ];
 
+const monthName = (isoDate) => new Date(isoDate).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
+
 export default function Home() {
   // Server-rendered and revalidated daily, so reading the clock here is intended.
   const now = new Date().getTime();
@@ -32,8 +34,11 @@ export default function Home() {
   const undated = openNow.filter((s) => !s.deadlineDate);
   const fullyFunded = dated.filter((s) => s.fundingType === "fully-funded" && daysLeft(s, now) >= 0).slice(0, 6);
 
+  const months = Map.groupBy(dated, (s) => s.deadlineDate.slice(0, 7));
+
   return (
     <main>
+      <div className="hero-field">
       <div className="container hero">
         <div>
           <h1>{openNow.length} scholarships abroad are still ahead of you</h1>
@@ -57,19 +62,19 @@ export default function Home() {
         </div>
         <DeadlineCalendar items={dated.map((s) => ({ id: s.id, name: s.name, country: s.country, date: s.deadlineDate }))} />
       </div>
+      </div>
 
       <section className="band" aria-labelledby="funded">
         <div className="container">
           <h2 id="funded">Fully funded, closing next</h2>
-          <ul className="leaves">
+          <ul className="pages">
             {fullyFunded.map((s) => (
               <li key={s.id}>
                 <Link href={`/scholarships/${s.id}`} prefetch={false}>
-                  <DateLeaf scholarship={s} now={now} />
-                  <span>
-                    <strong>{s.name}</strong>
-                    <span>{s.country}. {s.level.join(", ")}.</span>
-                  </span>
+                  <span className="page-month">{monthName(s.deadlineDate)}<span>{daysText(daysLeft(s, now))}</span></span>
+                  <span className="page-day">{Number(s.deadlineDate.slice(8))}</span>
+                  <strong>{s.name}</strong>
+                  <span>{s.country}. {s.level.join(", ")}.</span>
                 </Link>
               </li>
             ))}
@@ -78,9 +83,29 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="container split">
+      <section className="year" aria-labelledby="year">
+        <div className="container">
+          <h2 id="year">Every date ahead, month by month</h2>
+          <ol>
+            {[...months].map(([month, items]) => (
+              <li key={month}>
+                <h3>{monthName(`${month}-01`)} <span>{month.slice(0, 4)}</span></h3>
+                <ul>
+                  {items.map((s) => (
+                    <li key={s.id}>
+                      <Link href={`/scholarships/${s.id}`} prefetch={false}><b>{Number(s.deadlineDate.slice(8))}</b> {s.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div>
         {undated.length > 0 && (
-          <section aria-labelledby="undated">
+          <section className="container undated" aria-labelledby="undated">
             <h2 id="undated">No single deadline</h2>
             <p>These depend on your university, course or year, so they are not on the calendar.</p>
             <ul className="lines">
@@ -92,16 +117,18 @@ export default function Home() {
             </ul>
           </section>
         )}
-        <section aria-labelledby="guides">
+        <section className="guides" aria-labelledby="guides">
+        <div className="container">
           <h2 id="guides">Before you apply</h2>
           <p>Short guides written for applicants from Nepal.</p>
-          <ul className="lines">
+          <ul>
             {GUIDES.map(([id, title, text]) => (
               <li key={id}>
                 <Link href={`/resources#${id}`}><strong>{title}</strong><span>{text}</span></Link>
               </li>
             ))}
           </ul>
+        </div>
         </section>
       </div>
     </main>

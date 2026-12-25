@@ -129,8 +129,23 @@ export default function ScholarshipsList({ initialNow }) {
   const views = [['all', 'All', scholarships.length], ['open', 'Not closed', openNow.length], ['soon', 'Closing in 30 days', closingSoon.length], ['saved', 'Saved', savedIds.length]];
   const reset = () => { setSearch(''); clearAllFilters(); setView('all'); };
 
+  // Sorted by deadline, the list reads like a calendar: one page per month.
+  const groupOf = (s) => {
+    if (sort !== 'deadline') return '';
+    if (!s.deadlineDate) return 'No single date';
+    if (daysLeft(s, now) < 0) return 'Closed for this round';
+    return new Date(s.deadlineDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  };
+  const groups = [];
+  for (const s of filtered) {
+    const title = groupOf(s);
+    if (groups.at(-1)?.title !== title) groups.push({ title, items: [] });
+    groups.at(-1).items.push(s);
+  }
+
   return (
     <main className="container page">
+      <header className="masthead">
       <h1>Scholarships</h1>
       <p className="lede">
         {scholarships.length} programmes that take students from Nepal. Each one shows when it was last checked against its official source.
@@ -155,6 +170,7 @@ export default function ScholarshipsList({ initialNow }) {
           <option value="name">A to Z</option>
         </select>
       </div>
+      </header>
 
       <div className="tabs" role="group" aria-label="Show">
         {views.map(([value, label, count]) => (
@@ -169,15 +185,18 @@ export default function ScholarshipsList({ initialNow }) {
       </p>
 
       {filtered.length > 0 ? (
+        groups.map(({ title, items }) => (
+        <section key={title} className={title ? 'month' : 'month untitled'} aria-label={title || 'All, A to Z'}>
+          {title && <h2 className="month-name">{title}<span>{items.length}</span></h2>}
         <ul className="listing">
-          {filtered.map(s => {
+          {items.map(s => {
             const days = daysLeft(s, now);
             const saved = savedIds.includes(s.id);
             return (
               <li key={s.id} className={days !== null && days < 0 ? 'passed' : ''}>
                 <DateLeaf scholarship={s} now={now} />
                 <div>
-                  <h2><Link href={`/scholarships/${s.id}`} prefetch={false}>{s.name}</Link></h2>
+                  <h3><Link href={`/scholarships/${s.id}`} prefetch={false}>{s.name}</Link></h3>
                   <p className="facts">{s.country}. {s.level.join(', ')}. <b>{FUNDING[s.fundingType]}</b></p>
                   <p>Covers: {s.covers.join(', ')}.</p>
                   <p className="fine">Deadline: {s.deadline}{s.lastVerified ? `. Checked ${formatDate(s.lastVerified)}` : '. Not fully confirmed yet'}</p>
@@ -190,6 +209,8 @@ export default function ScholarshipsList({ initialNow }) {
             );
           })}
         </ul>
+        </section>
+        ))
       ) : (
         <div className="empty">
           <h2>{view === 'saved' && savedIds.length === 0 ? 'Nothing saved yet' : 'Nothing matches'}</h2>

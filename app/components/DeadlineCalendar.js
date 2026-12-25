@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import MountainScene from './MountainScene';
 
 // Weeks start on Sunday and Saturday is the day off, as on a calendar in Nepal.
 const WEEKDAYS = [['Sunday', 'आइत'], ['Monday', 'सोम'], ['Tuesday', 'मंगल'], ['Wednesday', 'बुध'], ['Thursday', 'बिही'], ['Friday', 'शुक्र'], ['Saturday', 'शनि']];
@@ -28,6 +29,7 @@ export default function DeadlineCalendar({ items }) {
 
   return (
     <section className="patro" aria-label="Deadline calendar">
+      <MountainScene />
       <header>
         <button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0} aria-label="Previous month with deadlines">←</button>
         <h2 aria-live="polite">{title} <span>{year}</span><small lang="ne">{MONTHS_NE[number - 1]}</small></h2>
