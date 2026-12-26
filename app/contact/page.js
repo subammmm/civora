@@ -1,16 +1,18 @@
+import { LetterScene } from '../components/PaperScenes';
 import FormspreeForm from '../components/FormspreeForm';
+import { pageOpenGraph } from '../../lib/open-graph';
 
-export const metadata = {
-  title: 'Contact',
-  description: 'Get in touch with Civora for questions, feedback, or scholarship contributions.',
-};
+const title = 'Contact';
+const description = 'Get in touch with Civora for questions, feedback, or scholarship contributions.';
+export const metadata = { title, description, openGraph: pageOpenGraph(title, description) };
 
 export default function ContactPage() {
   const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID || 'xldpregr';
 
   return (
     <main className="container page">
-      <header className="masthead">
+      <header className="masthead with-art">
+        <div className="masthead-art"><LetterScene /></div>
         <h1>Contact</h1>
         <p className="lede">Ask a question, correct a deadline, or suggest a scholarship. We usually reply within 48 hours.</p>
       </header>

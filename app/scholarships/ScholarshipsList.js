@@ -1,110 +1,107 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { scholarships } from './scholarships-data';
+import { useSearchParams } from 'next/navigation';
 import { daysLeft, matchesDeadline } from '../../lib/deadlines';
 import DateLeaf from '../components/DateLeaf';
+import MountainScene from '../components/MountainScene';
 
 const CALENDAR_URL = '/api/scholarships/calendar.ics';
 const formatDate = (isoDate) =>
   new Date(isoDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-// Display name per country code, taken from the data ('Various' for the multi-country entries).
-const countryNames = Object.fromEntries([...scholarships].reverse().map((s) => [s.countryCode, s.country]));
-const getCountryLabel = (code) => countryNames[code] || code;
-
 const FUNDING = { 'fully-funded': 'Fully funded', partial: 'Partly funded', stipend: 'Stipend' };
 const LEVELS = ['Bachelors', 'Masters', 'PhD'];
-const isLevel = (value) => LEVELS.some((l) => l.toLowerCase() === value);
+const ALIASES = { usa: 'United States of America US', uk: 'United Kingdom Britain England Scotland', uae: 'United Arab Emirates', 'south-korea': 'Korea' };
+const searchText = (s) => [s.name, s.id, s.country, ALIASES[s.countryCode], s.field, s.organizer, ...s.level].join(' ').toLowerCase();
+
+// What a student has to pay is never cut short, so it gets its own line.
+const isLimit = (text) => /not (covered|paid)|must pay/i.test(text);
+
+const DEFAULTS = { q: '', country: '', level: '', funding: '', deadline: 'all', sort: 'deadline' };
+const toQuery = (state) => new URLSearchParams(Object.entries(state).filter(([key, value]) => value !== DEFAULTS[key])).toString();
+
+// Tells the list when the address changes, without making the whole list wait for the address.
+function AddressWatcher({ onChange }) {
+  const query = useSearchParams().toString();
+  useEffect(() => onChange(query), [query, onChange]);
+  return null;
+}
 
 // initialNow: the time the page was rendered on the server, so the prerendered HTML already sorts and labels
 // deadlines correctly; the clock is read again after mount.
-export default function ScholarshipsList({ initialNow }) {
-  const [search, setSearch] = useState('');
-  const [filters, setFilters] = useState({ country: '', level: '', field: '', funding: '' });
-  const [sort, setSort] = useState('deadline');
+export default function ScholarshipsList({ scholarships, initialNow }) {
+  const [state, setState] = useState(DEFAULTS);
   const [savedIds, setSavedIds] = useState([]);
-  const [view, setView] = useState('all'); // all | open | soon | saved
   const [now, setNow] = useState(initialNow);
 
+  const countries = useMemo(() => Object.entries(Object.fromEntries([...scholarships].reverse().map((s) => [s.countryCode, s.country])))
+    .sort((a, b) => a[1].localeCompare(b[1])), [scholarships]);
+
+  // Ids of entries that have since been removed from the list are dropped.
+  const readSaved = useCallback(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('civora-saved') || '[]');
+      return saved.filter((id) => scholarships.some((s) => s.id === id));
+    } catch { return null; } // storage is blocked or damaged
+  }, [scholarships]);
+
   useEffect(() => {
-    // Deliberate post-mount read of the clock/URL/localStorage (not available while prerendering).
+    // Deliberate post-mount read of the clock and localStorage (not available while prerendering).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNow(Date.now());
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get('q');
-    if (q) setSearch(q);
-    const level = params.get('level');
-    if (isLevel(level)) setFilters((prev) => ({ ...prev, level }));
-    if (params.get('deadline') === '30d') setView('soon');
-    if (params.get('deadline') === 'open') setView('open');
-    try {
-      // Drop ids of entries that have since been removed from the list.
-      const saved = JSON.parse(localStorage.getItem('civora-saved') || '[]');
-      setSavedIds(saved.filter((id) => scholarships.some((s) => s.id === id)));
-    } catch {}
-  }, []);
+    const sync = () => setSavedIds(readSaved() ?? []);
+    sync();
+    window.addEventListener('storage', sync); // saved in another tab
+    return () => window.removeEventListener('storage', sync);
+  }, [readSaved]);
 
-  // Keep the address bar shareable: ?q=, ?level= and ?deadline= mirror the search box, level filter and tab.
-  // Declared after the effect above, so on first load the query string has been read before this rewrites it.
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (search) params.set('q', search);
-    if (filters.level) params.set('level', filters.level);
-    if (view === 'open') params.set('deadline', 'open');
-    if (view === 'soon') params.set('deadline', '30d');
-    const query = params.toString();
-    window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
-  }, [search, filters.level, view]);
+  // The address and the filters mirror each other, so a view can be shared and the menu link resets the list.
+  const written = useRef(null); // the last query put in or read from the address bar
+  const readAddress = useCallback((query) => {
+    // Skip our own writes, and ones that further typing has already replaced
+    if (query === written.current || query !== new URLSearchParams(window.location.search).toString()) return;
+    written.current = query;
+    const params = new URLSearchParams(query);
+    const allowed = {
+      country: countries.map(([code]) => code),
+      level: LEVELS.map((level) => level.toLowerCase()),
+      funding: Object.keys(FUNDING),
+      deadline: ['open', '30d', 'saved'],
+      sort: ['name'],
+    };
+    const next = { ...DEFAULTS, q: params.get('q') ?? '' };
+    for (const [key, values] of Object.entries(allowed)) if (values.includes(params.get(key))) next[key] = params.get(key);
+    setState(next);
+  }, [countries]);
+
+  const update = (changes) => {
+    const next = { ...state, ...changes };
+    setState(next);
+    written.current = toQuery(next);
+    window.history.replaceState(null, '', written.current ? `?${written.current}` : window.location.pathname);
+  };
 
   const toggleSave = (id) => {
-    setSavedIds(prev => {
-      const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
-      try { localStorage.setItem('civora-saved', JSON.stringify(next)); } catch {}
-      return next;
-    });
+    const saved = readSaved() ?? savedIds;
+    const next = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id];
+    try { localStorage.setItem('civora-saved', JSON.stringify(next)); } catch {}
+    setSavedIds(next);
   };
 
-  const updateFilter = (key, value) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
-  };
-
-  const clearAllFilters = () => {
-    setFilters({ country: '', level: '', field: '', funding: '' });
-  };
-
-  const hasActiveFilters = filters.country || filters.level || filters.field || filters.funding;
-
-  const uniqueCountries = useMemo(() => {
-    const codes = [...new Set(scholarships.map(s => s.countryCode))];
-    return codes.sort((a, b) => getCountryLabel(a).localeCompare(getCountryLabel(b)));
-  }, []);
-
+  const { q, country, level, funding, deadline: view, sort } = state;
   const filtered = useMemo(() => {
     let result = scholarships;
 
-    if (view === 'saved') {
-      result = result.filter(s => savedIds.includes(s.id));
-    } else if (view === 'soon') {
-      result = result.filter(s => matchesDeadline(s, '30d', now));
-    } else if (view === 'open') {
-      result = result.filter(s => matchesDeadline(s, 'open', now));
-    }
+    if (view === 'saved') result = result.filter((s) => savedIds.includes(s.id));
+    else if (view !== 'all') result = result.filter((s) => matchesDeadline(s, view, now));
 
-    if (search) {
-      const q = search.toLowerCase();
-      result = result.filter(s =>
-        s.name.toLowerCase().includes(q) ||
-        s.country.toLowerCase().includes(q) ||
-        s.field.toLowerCase().includes(q) ||
-        s.organizer.toLowerCase().includes(q)
-      );
-    }
-
-    if (filters.country) result = result.filter(s => s.countryCode === filters.country);
-    if (filters.level) result = result.filter(s => s.level.some(l => l.toLowerCase() === filters.level));
-    if (filters.funding) result = result.filter(s => s.fundingType === filters.funding);
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length) result = result.filter((s) => words.every((word) => searchText(s).includes(word)));
+    if (country) result = result.filter((s) => s.countryCode === country);
+    if (level) result = result.filter((s) => s.level.some((l) => l.toLowerCase() === level));
+    if (funding) result = result.filter((s) => s.fundingType === funding);
 
     if (sort === 'deadline') {
       // Soonest upcoming first, then the ones without a single date, then the passed ones.
@@ -116,7 +113,7 @@ export default function ScholarshipsList({ initialNow }) {
     }
 
     return result;
-  }, [search, filters, sort, view, savedIds, now]);
+  }, [scholarships, q, country, level, funding, sort, view, savedIds, now]);
 
   const closingSoon = scholarships.filter(s => matchesDeadline(s, '30d', now));
   const openNow = scholarships.filter(s => matchesDeadline(s, 'open', now));
@@ -126,8 +123,8 @@ export default function ScholarshipsList({ initialNow }) {
     return s && s.deadlineDate && daysLeft(s, now) >= 0;
   });
 
-  const views = [['all', 'All', scholarships.length], ['open', 'Not closed', openNow.length], ['soon', 'Closing in 30 days', closingSoon.length], ['saved', 'Saved', savedIds.length]];
-  const reset = () => { setSearch(''); clearAllFilters(); setView('all'); };
+  const views = [['all', 'All', scholarships.length], ['open', 'Not closed', openNow.length], ['30d', 'Closing in 30 days', closingSoon.length], ['saved', 'Saved', savedIds.length]];
+  const reset = () => update(DEFAULTS);
 
   // Sorted by deadline, the list reads like a calendar: one page per month.
   const groupOf = (s) => {
@@ -145,27 +142,29 @@ export default function ScholarshipsList({ initialNow }) {
 
   return (
     <main className="container page">
-      <header className="masthead">
+      <Suspense><AddressWatcher onChange={readAddress} /></Suspense>
+      <header className="masthead with-art">
+      <div className="masthead-art"><MountainScene /></div>
       <h1>Scholarships</h1>
       <p className="lede">
         {scholarships.length} programmes that take students from Nepal. Each one shows when it was last checked against its official source.
       </p>
 
       <div className="finder">
-        <input className="field" type="search" aria-label="Search scholarships" placeholder="Name, country or field" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className="field" aria-label="Filter by country" value={filters.country} onChange={(e) => updateFilter('country', e.target.value)}>
+        <input className="field" type="search" aria-label="Search scholarships" placeholder="Name, country or field" value={q} onChange={(e) => update({ q: e.target.value })} />
+        <select className="field" aria-label="Filter by country" value={country} onChange={(e) => update({ country: e.target.value })}>
           <option value="">All countries</option>
-          {uniqueCountries.map(code => <option key={code} value={code}>{getCountryLabel(code)}</option>)}
+          {countries.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
         </select>
-        <select className="field" aria-label="Filter by level" value={filters.level} onChange={(e) => updateFilter('level', e.target.value)}>
+        <select className="field" aria-label="Filter by level" value={level} onChange={(e) => update({ level: e.target.value })}>
           <option value="">All levels</option>
           {LEVELS.map(l => <option key={l} value={l.toLowerCase()}>{l}</option>)}
         </select>
-        <select className="field" aria-label="Filter by funding" value={filters.funding} onChange={(e) => updateFilter('funding', e.target.value)}>
+        <select className="field" aria-label="Filter by funding" value={funding} onChange={(e) => update({ funding: e.target.value })}>
           <option value="">Any funding</option>
           {Object.entries(FUNDING).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
-        <select className="field" aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select className="field" aria-label="Sort by" value={sort} onChange={(e) => update({ sort: e.target.value })}>
           <option value="deadline">Soonest first</option>
           <option value="name">A to Z</option>
         </select>
@@ -174,13 +173,13 @@ export default function ScholarshipsList({ initialNow }) {
 
       <div className="tabs" role="group" aria-label="Show">
         {views.map(([value, label, count]) => (
-          <button key={value} aria-pressed={view === value} onClick={() => setView(value)}>{label} <span>{count}</span></button>
+          <button key={value} aria-pressed={view === value} onClick={() => update({ deadline: value })}>{label} <span>{count}</span></button>
         ))}
       </div>
 
       <p className="result-line">
         <span role="status">{filtered.length === 1 ? '1 scholarship' : `${filtered.length} scholarships`}</span>
-        {(hasActiveFilters || search) && <button className="text-button" onClick={() => { setSearch(''); clearAllFilters(); }}>Clear filters</button>}
+        {(q || country || level || funding) && <button className="text-button" onClick={() => update({ q: '', country: '', level: '', funding: '' })}>Clear filters</button>}
         {view === 'saved' && exportableIds.length > 0 && <a href={`${CALENDAR_URL}?ids=${exportableIds.join(',')}`} download>Add saved deadlines to my calendar</a>}
       </p>
 
@@ -198,12 +197,14 @@ export default function ScholarshipsList({ initialNow }) {
                 <div>
                   <h3><Link href={`/scholarships/${s.id}`} prefetch={false}>{s.name}</Link></h3>
                   <p className="facts">{s.country}. {s.level.join(', ')}. <b>{FUNDING[s.fundingType]}</b></p>
-                  <p>Covers: {s.covers.join(', ')}.</p>
-                  <p className="fine">Deadline: {s.deadline}{s.lastVerified ? `. Checked ${formatDate(s.lastVerified)}` : '. Not fully confirmed yet'}</p>
+                  <p className="covers">Covers: {s.covers.filter((text) => !isLimit(text)).join(', ')}.</p>
+                  {s.covers.some(isLimit) && <p><b>Note:</b> {s.covers.filter(isLimit).join('. ')}.</p>}
+                  <p className="fine">Deadline: {s.deadline}</p>
+                  <p className="fine">{s.lastVerified ? `Checked ${formatDate(s.lastVerified)}` : 'Not fully confirmed yet'}</p>
                 </div>
                 <div className="listing-actions">
                   <button className="btn-quiet" aria-pressed={saved} onClick={() => toggleSave(s.id)} aria-label={`${saved ? 'Remove' : 'Save'} ${s.name}`}>{saved ? 'Saved' : 'Save'}</button>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn" aria-label={`Official site of ${s.name}`}>Official site</a>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn-quiet" aria-label={`Official site of ${s.name}`}>Official site</a>
                 </div>
               </li>
             );

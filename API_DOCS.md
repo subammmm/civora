@@ -19,7 +19,7 @@ GET /scholarships?country=uk&level=graduate&field=all&deadline=open
 |            | `30d` | deadline within the next 30 days |
 
 The deadline filter works on `deadlineDate` (`YYYY-MM-DD`, the last day to apply; `null` when the
-deadline varies by institution). A deadline counts as open until the end of that day (UTC).
+deadline varies by institution). A deadline counts as open until the end of that day in Nepal (UTC+5:45).
 Anything else in these parameters returns `400` with the list of invalid parameter names.
 
 ### Get one scholarship

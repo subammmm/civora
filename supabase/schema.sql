@@ -37,29 +37,18 @@ CREATE INDEX IF NOT EXISTS idx_scholarships_deadline ON scholarships(deadline_co
 -- Enable Row Level Security (RLS)
 ALTER TABLE scholarships ENABLE ROW LEVEL SECURITY;
 
+-- Databases set up from an older copy of this file let every signed-in user change data: run these once.
+DROP POLICY IF EXISTS "Allow authenticated insert" ON scholarships;
+DROP POLICY IF EXISTS "Allow authenticated update" ON scholarships;
+DROP POLICY IF EXISTS "Allow authenticated delete" ON scholarships;
+
+-- There are no write policies, and no policies for signed-in users: anyone who can register counts as
+-- "authenticated". Admin work goes through the server with the service role key, which bypasses these rules.
+
 -- Allow public read access to scholarships
 CREATE POLICY "Allow public read access to scholarships" ON scholarships
     FOR SELECT
     TO public
-    USING (true);
-
--- Allow authenticated users to insert scholarships (for admin)
-CREATE POLICY "Allow authenticated insert" ON scholarships
-    FOR INSERT
-    TO authenticated
-    WITH CHECK (true);
-
--- Allow authenticated users to update scholarships (for admin)
-CREATE POLICY "Allow authenticated update" ON scholarships
-    FOR UPDATE
-    TO authenticated
-    USING (true)
-    WITH CHECK (true);
-
--- Allow authenticated users to delete scholarships (for admin)
-CREATE POLICY "Allow authenticated delete" ON scholarships
-    FOR DELETE
-    TO authenticated
     USING (true);
 
 -- Auto-update updated_at timestamp
@@ -97,26 +86,13 @@ CREATE TABLE IF NOT EXISTS student_stories (
 
 -- Enable RLS for student stories
 ALTER TABLE student_stories ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Allow authenticated insert student stories" ON student_stories;
+DROP POLICY IF EXISTS "Allow authenticated update student stories" ON student_stories;
+DROP POLICY IF EXISTS "Allow authenticated delete student stories" ON student_stories;
 
 CREATE POLICY "Allow public read access to student stories" ON student_stories
     FOR SELECT
     TO public
-    USING (true);
-
-CREATE POLICY "Allow authenticated insert student stories" ON student_stories
-    FOR INSERT
-    TO authenticated
-    WITH CHECK (true);
-
-CREATE POLICY "Allow authenticated update student stories" ON student_stories
-    FOR UPDATE
-    TO authenticated
-    USING (true)
-    WITH CHECK (true);
-
-CREATE POLICY "Allow authenticated delete student stories" ON student_stories
-    FOR DELETE
-    TO authenticated
     USING (true);
 
 CREATE TRIGGER update_student_stories_updated_at
@@ -140,12 +116,7 @@ CREATE TABLE IF NOT EXISTS contact_submissions (
 
 -- Enable RLS for contact submissions
 ALTER TABLE contact_submissions ENABLE ROW LEVEL SECURITY;
-
--- Only authenticated users (admins) can read contact submissions
-CREATE POLICY "Allow authenticated read contact submissions" ON contact_submissions
-    FOR SELECT
-    TO authenticated
-    USING (true);
+DROP POLICY IF EXISTS "Allow authenticated read contact submissions" ON contact_submissions;
 
 -- Anyone can submit a contact form
 CREATE POLICY "Allow public insert contact submissions" ON contact_submissions
@@ -167,18 +138,13 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
 
 -- Enable RLS for newsletter subscribers
 ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Allow authenticated read newsletter subscribers" ON newsletter_subscribers;
 
 -- Allow public to subscribe
 CREATE POLICY "Allow public insert newsletter subscribers" ON newsletter_subscribers
     FOR INSERT
     TO public
     WITH CHECK (true);
-
--- Only authenticated users can read subscribers list
-CREATE POLICY "Allow authenticated read newsletter subscribers" ON newsletter_subscribers
-    FOR SELECT
-    TO authenticated
-    USING (true);
 
 -- ============================================================================
 -- USER ANALYTICS TABLE (Optional)
@@ -194,18 +160,13 @@ CREATE TABLE IF NOT EXISTS page_analytics (
 
 -- Enable RLS
 ALTER TABLE page_analytics ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Allow authenticated read analytics" ON page_analytics;
 
 -- Allow public to insert analytics
 CREATE POLICY "Allow public insert analytics" ON page_analytics
     FOR INSERT
     TO public
     WITH CHECK (true);
-
--- Only authenticated users can read analytics
-CREATE POLICY "Allow authenticated read analytics" ON page_analytics
-    FOR SELECT
-    TO authenticated
-    USING (true);
 
 -- ============================================================================
 -- VIEWS FOR COMMON QUERIES

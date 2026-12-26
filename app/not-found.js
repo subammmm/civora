@@ -3,6 +3,8 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Page not found',
   description: 'The page you are looking for does not exist.',
+  robots: { index: false },
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {

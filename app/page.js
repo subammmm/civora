@@ -1,7 +1,7 @@
 import { scholarships } from "./scholarships/scholarships-data";
-import { daysLeft, matchesDeadline } from "../lib/deadlines";
+import { dayLabel, daysLeft, matchesDeadline } from "../lib/deadlines";
 import { openGraph } from "../lib/open-graph";
-import { daysText } from "./components/DateLeaf";
+import { DaysLeft } from "./components/DateLeaf";
 import DeadlineCalendar from "./components/DeadlineCalendar";
 import Link from "next/link";
 
@@ -60,7 +60,7 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <DeadlineCalendar items={dated.map((s) => ({ id: s.id, name: s.name, country: s.country, date: s.deadlineDate }))} />
+        <DeadlineCalendar items={dated.map((s) => ({ id: s.id, name: s.name, country: s.country, date: s.deadlineDate, day: dayLabel(s) }))} />
       </div>
       </div>
 
@@ -71,10 +71,11 @@ export default function Home() {
             {fullyFunded.map((s) => (
               <li key={s.id}>
                 <Link href={`/scholarships/${s.id}`} prefetch={false}>
-                  <span className="page-month">{monthName(s.deadlineDate)}<span>{daysText(daysLeft(s, now))}</span></span>
-                  <span className="page-day">{Number(s.deadlineDate.slice(8))}</span>
+                  <span className="page-month">{monthName(s.deadlineDate)}</span>
+                  <span className="page-left"><DaysLeft scholarship={{ deadlineDate: s.deadlineDate }} now={now} /></span>
+                  <span className="page-day">{dayLabel(s)}</span>
                   <strong>{s.name}</strong>
-                  <span>{s.country}. {s.level.join(", ")}.</span>
+                  <span className="page-place">{s.country}. {s.level.join(", ")}.</span>
                 </Link>
               </li>
             ))}
@@ -86,6 +87,7 @@ export default function Home() {
       <section className="year" aria-labelledby="year">
         <div className="container">
           <h2 id="year">Every date ahead, month by month</h2>
+          <p>A date with ~ has not been confirmed by the organiser yet.</p>
           <ol>
             {[...months].map(([month, items]) => (
               <li key={month}>
@@ -93,7 +95,7 @@ export default function Home() {
                 <ul>
                   {items.map((s) => (
                     <li key={s.id}>
-                      <Link href={`/scholarships/${s.id}`} prefetch={false}><b>{Number(s.deadlineDate.slice(8))}</b> {s.name}</Link>
+                      <Link href={`/scholarships/${s.id}`} prefetch={false}><b>{dayLabel(s)}</b> {s.name}</Link>
                     </li>
                   ))}
                 </ul>

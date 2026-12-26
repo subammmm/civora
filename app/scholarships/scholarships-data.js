@@ -171,7 +171,7 @@ export const scholarships = [
     fieldCode: 'all',
     fundingType: 'fully-funded',
     covers: ['Tuition', 'Monthly stipend', 'Accommodation', 'Health insurance', 'Turkish language course', 'Flight ticket'],
-    deadline: '~February 20, 2027',
+    deadline: '~February 20, 2027 (the usual window is January 10 to February 20; the 2027 call is not yet announced)',
     deadlineDate: '2027-02-20',
     eligibility: [
       'Under 21 (Bachelor\'s), 30 (Master\'s), 35 (PhD)',
@@ -971,7 +971,7 @@ export const scholarships = [
     ],
     lastVerified: '2026-12-24',
     source: 'https://www.gist.ac.kr/iuadm/html/sub03/0301.html',
-    url: 'https://ewww.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline.pdf',
+    url: 'https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline.pdf',
     description: 'International students admitted to a GIST bachelor\'s programme receive a tuition waiver and monthly allowances; about 15 are selected for Fall 2027.'
   },
   {
@@ -1081,7 +1081,7 @@ export const scholarships = [
     eligibility: [
       'International students are considered for the same need-based aid as US applicants',
       'Admission decisions do not consider ability to pay',
-      'Say on the admissions application that you want need-based aid'
+      'Say on the admissions application that you want need-based aid; Yale then contacts you with the forms it needs. The CSS Profile, which Yale may ask for, is offline until about January 15, 2027'
     ],
     lastVerified: '2026-12-24',
     source: 'https://finaid.yale.edu/apply/prospective',
@@ -1108,7 +1108,8 @@ export const scholarships = [
     deadlineDate: '2027-01-01',
     eligibility: [
       'International citizens are admitted on a need-blind basis',
-      'Aid depends on the family\'s assessed financial need'
+      'Aid depends on the family\'s assessed financial need',
+      'Aid needs the CSS Profile and IDOC, both offline in December 2026; the CSS Profile is expected back by January 15, 2027. Dartmouth still lists February 1 as the due date'
     ],
     lastVerified: '2026-12-24',
     source: 'https://admissions.dartmouth.edu/glossary-term/application-deadline',
@@ -1255,6 +1256,253 @@ export const scholarships = [
     source: 'https://hea.ie/assets/uploads/2026/01/2026-GOI-IES-Call-Document.pdf',
     url: 'https://hea.ie/policy/internationalisation/goi-ies/',
     description: 'The Irish government funds one year of master\'s, postgraduate diploma or doctoral study for students from outside Europe.'
+  },
+  {
+    id: 'cas-anso-scholarship',
+    name: 'CAS-ANSO Scholarship',
+    country: 'China',
+    countryCode: 'china',
+    countryFlag: '🇨🇳',
+    organizer: 'Chinese Academy of Sciences / Alliance of International Science Organizations (ANSO)',
+    level: ['Masters', 'PhD'],
+    levelCode: 'graduate',
+    field: 'Fields offered by USTC and UCAS, mainly science and engineering',
+    fieldCode: 'engineering',
+    fundingType: 'fully-funded',
+    covers: [
+      'Tuition',
+      'Monthly stipend (CNY 3,000 master\'s; CNY 6,000 or 7,000 PhD)',
+      'Health insurance',
+      'Application fee waiver',
+      'One trip from home to China',
+      'One-time visa or residence permit allowance'
+    ],
+    deadline: 'February 28, 2027, Beijing time (applicants and referees; opened November 17, 2026)',
+    deadlineDate: '2027-02-28',
+    eligibility: [
+      'Open to non-Chinese citizens',
+      'Born on or after January 1, 1997 for a master\'s, or January 1, 1992 for a PhD',
+      'Proficient in English or Chinese; UCAS asks for IELTS, TOEFL or other proof of English',
+      'Apply to USTC or UCAS, not both; applying to both means disqualification'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://english.ucas.ac.cn/index.php/admission/international-students/notice/6821-call-for-2027-master-s-doctoral-degree-programs-for-international-students',
+    url: 'https://www.anso.org.cn/programmes/talent/scholarship/',
+    description: 'Funds master\'s and PhD study at the University of Science and Technology of China, the University of Chinese Academy of Sciences and CAS institutes. PhD applicants can also tick the ANSO-CAS-TWAS/UNESCO option, which gives preference to least developed countries and to women.'
+  },
+  {
+    id: 'unist-undergraduate-scholarship',
+    name: 'UNIST Undergraduate Scholarship (International Admission)',
+    country: 'South Korea',
+    countryCode: 'south-korea',
+    countryFlag: '🇰🇷',
+    organizer: 'Ulsan National Institute of Science and Technology (UNIST)',
+    level: ['Bachelors'],
+    levelCode: 'undergraduate',
+    field: 'Engineering, Natural Sciences and Business',
+    fieldCode: 'engineering',
+    fundingType: 'partial',
+    covers: [
+      'Full tuition in the first term, then full or half depending on credits and GPA',
+      'Living scholarship of 130,000, 330,000 or 630,000 KRW per month, set by UNIST at admission',
+      'Two meals a day during the semester',
+      'National health insurance, refunded (75,000 KRW per month)'
+    ],
+    deadline: 'January 22, 2027, 16:00 Korean time (Fall 2027 entry, opened December 2, 2026)',
+    deadlineDate: '2027-01-22',
+    eligibility: [
+      'High school graduate by the start of the Fall 2027 semester',
+      'Foreign citizen, and neither parent is a Korean citizen',
+      'TOEFL, IELTS, TEPS or TOEIC report from the last two years',
+      'Apply through the Study in Korea portal; the application fee is 50,000 KRW',
+      'UNIST may also offer places without a scholarship, so check the offer'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do',
+    url: 'https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do',
+    description: 'UNIST admits about 50 international students to its bachelor\'s programmes for Fall 2027 and decides the scholarship from the admission application.'
+  },
+  {
+    id: 'unu-ias-msc-scholarships',
+    name: 'UNU-IAS Scholarships (MSc in Sustainability, Tokyo)',
+    country: 'Japan',
+    countryCode: 'japan',
+    countryFlag: '🇯🇵',
+    organizer: 'United Nations University Institute for the Advanced Study of Sustainability (UNU-IAS)',
+    level: ['Masters'],
+    levelCode: 'graduate',
+    field: 'Sustainability',
+    fieldCode: 'all',
+    fundingType: 'fully-funded',
+    covers: [
+      'UNU Rector\'s and Resona Bank awards: full tuition, JPY 130,000 per month and travel to and from Japan up to a limit',
+      'Japan Foundation for UNU award: JPY 120,000 per month; tuition may be waived'
+    ],
+    deadline: 'January 18, 2027, 10:00 Japan time (September 2027 entry)',
+    deadlineDate: '2027-01-18',
+    eligibility: [
+      'From a country on the OECD list of aid recipients, which includes Nepal, and able to show financial need',
+      'Bachelor\'s degree in a field related to sustainability, with a GPA of at least 2.8 out of 4.0 (70%)',
+      'IELTS Academic 7.0 or TOEFL iBT 100 (5 on the new scale), or proof of two years of study taught entirely in English',
+      'Not already holding a master\'s degree or enrolled in another postgraduate programme',
+      'The scholarship request is part of the admission application'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://unu.edu/ias/msc-scholarships',
+    url: 'https://unu.edu/ias/masters-degree/sustainability',
+    description: 'The United Nations University in Tokyo offers several scholarships to students admitted to its two-year MSc in Sustainability. Awards are limited and what each one pays is different. Without an award, tuition is USD 12,000 per year.'
+  },
+  {
+    id: 'ista-phd-program',
+    name: 'ISTA PhD Program',
+    country: 'Austria',
+    countryCode: 'austria',
+    countryFlag: '🇦🇹',
+    organizer: 'Institute of Science and Technology Austria (ISTA)',
+    level: ['PhD'],
+    levelCode: 'phd',
+    field: 'Natural Sciences, Mathematics and Computer Science',
+    fieldCode: 'engineering',
+    fundingType: 'fully-funded',
+    covers: [
+      'PhD salary',
+      'Social security, including health insurance',
+      'No tuition fees',
+      'Extra support for conference travel',
+      'Visa and moving costs are not covered'
+    ],
+    deadline: 'January 8, 2027, 15:00 Austrian time (September 2027 start); referee letters due January 12, 2027',
+    deadlineDate: '2027-01-08',
+    eligibility: [
+      'Open to students from all countries',
+      'Bachelor\'s or master\'s degree in a science field; a master\'s is not required',
+      'No IELTS, TOEFL or GRE needed; English is checked at interview',
+      'CV, statement of purpose, transcripts and three referees'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://phd.pages.ista.ac.at/phd-program-faq/',
+    url: 'https://phd.ista.ac.at/phd-application-admission/',
+    description: 'ISTA, near Vienna, employs every PhD student it admits on a salary. You can apply straight after a bachelor\'s degree.'
+  },
+  {
+    id: 'tica-tipp-thailand',
+    name: 'Thailand International Postgraduate Programme (TIPP)',
+    country: 'Thailand',
+    countryCode: 'thailand',
+    countryFlag: '🇹🇭',
+    organizer: 'Thailand International Cooperation Agency (TICA)',
+    level: ['Masters'],
+    levelCode: 'graduate',
+    field: 'Courses on TICA\'s yearly list',
+    fieldCode: 'all',
+    fundingType: 'fully-funded',
+    covers: [
+      'Tuition',
+      'Living allowance of THB 7,000 per month (2026 terms)',
+      'Accommodation allowance of THB 7,000 or 9,000 per month (2026 terms)',
+      'Return economy airfare',
+      'Settlement, book and thesis allowances',
+      'Accident and hospital insurance'
+    ],
+    deadline: '2027 closing dates not yet published (the 2026 round closed February 23, 2026)',
+    deadlineDate: null,
+    eligibility: [
+      'Nepal is on TICA\'s list of eligible countries (February 2026)',
+      'Must be nominated by the government of Nepal; you cannot apply on your own',
+      'Government employees are preferred',
+      'Aged 45 or under, with an English test score if the university asks for one (2026 terms)'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://image.mfa.go.th/mfa/0/GH2PYnujXi/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3/Guidelines_for_TIPP_2026_2.pdf',
+    url: 'https://tica-thaigov.mfa.go.th/en/content/tipp2027',
+    description: 'The Thai government funds master\'s study at Thai universities for candidates nominated by their own government. The 2027 course list is published; its closing dates are still marked to be confirmed.'
+  },
+  {
+    id: 'antwerp-master-mind',
+    name: 'Master Mind Scholarship (University of Antwerp)',
+    country: 'Belgium',
+    countryCode: 'belgium',
+    countryFlag: '🇧🇪',
+    organizer: 'Flemish Ministry of Education / University of Antwerp',
+    level: ['Masters'],
+    levelCode: 'graduate',
+    field: 'Selected master\'s programmes',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: ['Tuition reduced to the rate for European students (€1,229.70 for 2027-28)', 'One-time grant of €5,375'],
+    deadline: 'February 1, 2027 (2027-28 entry)',
+    deadlineDate: '2027-02-01',
+    eligibility: [
+      'Open to all nationalities except Russian citizens',
+      'Previous degree from outside Flanders, and no master\'s degree in the same field',
+      'Tick the Master Mind box in the admission application and explain in the motivation letter why you should be selected',
+      'Must meet the English and academic requirements of the chosen programme'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://www.uantwerpen.be/en/study/scholarships/master-mind/',
+    url: 'https://www.uantwerpen.be/en/study/scholarships/master-mind/',
+    description: 'Five master\'s students a year at the University of Antwerp get low tuition and a one-time grant. Most living costs are not covered.'
+  },
+  {
+    id: 'radboud-scholarship-programme',
+    name: 'Radboud Scholarship Programme',
+    country: 'Netherlands',
+    countryCode: 'netherlands',
+    countryFlag: '🇳🇱',
+    organizer: 'Radboud University',
+    level: ['Masters'],
+    levelCode: 'graduate',
+    field: 'English-taught master\'s programmes (not Erasmus Mundus or joint degrees)',
+    fieldCode: 'all',
+    fundingType: 'partial',
+    covers: [
+      'Tuition reduced to €2,771 per year (2027-28 amount to be confirmed)',
+      'Visa and residence permit costs',
+      'Health and liability insurance',
+      'Living costs are not covered'
+    ],
+    deadline: 'January 31, 2027, 23:59 Dutch time (September 2027 entry); all documents complete by February 14, 2027',
+    deadlineDate: '2027-01-31',
+    eligibility: [
+      'Passport from outside the EU/EEA',
+      'Bachelor\'s degree from outside the Netherlands and no earlier Dutch degree',
+      'Full admission to the master\'s programme, including its English requirement',
+      'Two reference letters and a CV'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme',
+    url: 'https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme',
+    description: 'Radboud University in Nijmegen cuts tuition for up to 32 master\'s students from outside Europe in 2027-28. You select the scholarship inside the admission application.'
+  },
+  {
+    id: 'itc-excellence-twente',
+    name: 'ITC Excellence Scholarship (University of Twente)',
+    country: 'Netherlands',
+    countryCode: 'netherlands',
+    countryFlag: '🇳🇱',
+    organizer: 'University of Twente, Faculty ITC',
+    level: ['Masters'],
+    levelCode: 'graduate',
+    field: 'Geo-information Science and Spatial Engineering',
+    fieldCode: 'engineering',
+    fundingType: 'partial',
+    covers: [
+      'Tuition waiver of €33,180 over two years',
+      '€25,000 towards living costs',
+      'You must pay the remaining €17,500 yourself'
+    ],
+    deadline: 'March 1, 2027 (September 2027 entry; an admission letter is required first)',
+    deadlineDate: '2027-03-01',
+    eligibility: [
+      'National of an eligible country and living in one; Nepal is on the list',
+      'Bachelor\'s degree from outside the Netherlands, in the top 10% of students',
+      'IELTS 6.5 overall',
+      'Proof that you can pay your €17,500 share by May 1, 2027'
+    ],
+    lastVerified: '2026-12-25',
+    source: 'https://www.utwente.nl/en/education/scholarship-finder/itc-excellence-scholarship-programme/',
+    url: 'https://www.utwente.nl/en/education/scholarship-finder/itc-excellence-scholarship-programme/',
+    description: 'A partial scholarship for a two-year master\'s in geo-information science or spatial engineering. It covers about three quarters of the total cost.'
   }
 ];
 
