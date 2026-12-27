@@ -15,7 +15,7 @@ Live at https://civoraaa.vercel.app
 
 ## Running it
 
-Needs Node 20.9 or later.
+Needs Node 22.12 or later.
 
 ```bash
 npm ci

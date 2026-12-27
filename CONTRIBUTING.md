@@ -28,7 +28,7 @@ Civora is a Next.js 14 application that helps students from Nepal and underrepre
 
 ### Prerequisites
 
-- Node.js 18.17.0 or higher (Node 20 recommended - see `.nvmrc`)
+- Node.js 22.12 or higher (see `.nvmrc`)
 - npm (comes with Node.js)
 - Git
 - A text editor (VS Code recommended)
